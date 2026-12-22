@@ -1,0 +1,1412 @@
+[
+  {
+    "id": "glasses-01",
+    "name": "Orbit #01",
+    "category": "Glasses",
+    "price": 107,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-02",
+    "name": "Aviator #02",
+    "category": "Glasses",
+    "price": 114,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-03",
+    "name": "Meridian #03",
+    "category": "Glasses",
+    "price": 121,
+    "finish": "glossy",
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-04",
+    "name": "Atlas #04",
+    "category": "Glasses",
+    "price": 128,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-05",
+    "name": "Drift #05",
+    "category": "Glasses",
+    "price": 135,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-06",
+    "name": "Bold #06",
+    "category": "Glasses",
+    "price": 142,
+    "finish": "matte",
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-07",
+    "name": "Vista #07",
+    "category": "Glasses",
+    "price": 149,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-08",
+    "name": "Minimal Wire #08",
+    "category": "Glasses",
+    "price": 156,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-09",
+    "name": "Studio Tint #09",
+    "category": "Glasses",
+    "price": 163,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-10",
+    "name": "Classic #10",
+    "category": "Glasses",
+    "price": 170,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-11",
+    "name": "Orbit V2 #11",
+    "category": "Glasses",
+    "price": 177,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-12",
+    "name": "Aviator V2 #12",
+    "category": "Glasses",
+    "price": 184,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-13",
+    "name": "Meridian V2 #13",
+    "category": "Glasses",
+    "price": 191,
+    "finish": "glossy",
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-14",
+    "name": "Atlas V2 #14",
+    "category": "Glasses",
+    "price": 103,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-15",
+    "name": "Drift V2 #15",
+    "category": "Glasses",
+    "price": 110,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-16",
+    "name": "Bold V2 #16",
+    "category": "Glasses",
+    "price": 117,
+    "finish": "matte",
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-17",
+    "name": "Vista V2 #17",
+    "category": "Glasses",
+    "price": 124,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-18",
+    "name": "Minimal Wire V2 #18",
+    "category": "Glasses",
+    "price": 131,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-19",
+    "name": "Studio Tint V2 #19",
+    "category": "Glasses",
+    "price": 138,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-20",
+    "name": "Classic V2 #20",
+    "category": "Glasses",
+    "price": 145,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-21",
+    "name": "Orbit V3 #21",
+    "category": "Glasses",
+    "price": 152,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-22",
+    "name": "Aviator V3 #22",
+    "category": "Glasses",
+    "price": 159,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-23",
+    "name": "Meridian V3 #23",
+    "category": "Glasses",
+    "price": 166,
+    "finish": "glossy",
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-24",
+    "name": "Atlas V3 #24",
+    "category": "Glasses",
+    "price": 173,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-25",
+    "name": "Drift V3 #25",
+    "category": "Glasses",
+    "price": 180,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-26",
+    "name": "Bold V3 #26",
+    "category": "Glasses",
+    "price": 187,
+    "finish": "matte",
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-27",
+    "name": "Vista V3 #27",
+    "category": "Glasses",
+    "price": 194,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-28",
+    "name": "Minimal Wire V3 #28",
+    "category": "Glasses",
+    "price": 106,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-29",
+    "name": "Studio Tint V3 #29",
+    "category": "Glasses",
+    "price": 113,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-30",
+    "name": "Classic V3 #30",
+    "category": "Glasses",
+    "price": 120,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-31",
+    "name": "Orbit V4 #31",
+    "category": "Glasses",
+    "price": 127,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-32",
+    "name": "Aviator V4 #32",
+    "category": "Glasses",
+    "price": 134,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-33",
+    "name": "Meridian V4 #33",
+    "category": "Glasses",
+    "price": 141,
+    "finish": "glossy",
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-34",
+    "name": "Atlas V4 #34",
+    "category": "Glasses",
+    "price": 148,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-35",
+    "name": "Drift V4 #35",
+    "category": "Glasses",
+    "price": 155,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-36",
+    "name": "Bold V4 #36",
+    "category": "Glasses",
+    "price": 162,
+    "finish": "matte",
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-37",
+    "name": "Vista V4 #37",
+    "category": "Glasses",
+    "price": 169,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-38",
+    "name": "Minimal Wire V4 #38",
+    "category": "Glasses",
+    "price": 176,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-39",
+    "name": "Studio Tint V4 #39",
+    "category": "Glasses",
+    "price": 183,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-40",
+    "name": "Classic V4 #40",
+    "category": "Glasses",
+    "price": 190,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-41",
+    "name": "Orbit V5 #41",
+    "category": "Glasses",
+    "price": 102,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-42",
+    "name": "Aviator V5 #42",
+    "category": "Glasses",
+    "price": 109,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-43",
+    "name": "Meridian V5 #43",
+    "category": "Glasses",
+    "price": 116,
+    "finish": "glossy",
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-44",
+    "name": "Atlas V5 #44",
+    "category": "Glasses",
+    "price": 123,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-45",
+    "name": "Drift V5 #45",
+    "category": "Glasses",
+    "price": 130,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-46",
+    "name": "Bold V5 #46",
+    "category": "Glasses",
+    "price": 137,
+    "finish": "matte",
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-47",
+    "name": "Vista V5 #47",
+    "category": "Glasses",
+    "price": 144,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-48",
+    "name": "Minimal Wire V5 #48",
+    "category": "Glasses",
+    "price": 151,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#14B8A6",
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-49",
+    "name": "Studio Tint V5 #49",
+    "category": "Glasses",
+    "price": 158,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#DC2626",
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  },
+  {
+    "id": "glasses-50",
+    "name": "Classic V5 #50",
+    "category": "Glasses",
+    "price": 165,
+    "parts": [
+      "frame",
+      "lens"
+    ],
+    "colors": [
+      "#78350F",
+      "#111827",
+      "#0B2A6B",
+      "#F59E0B",
+      "#93C5FD",
+      "#14B8A6",
+      "#DC2626"
+    ],
+    "materials": [
+      "metallic",
+      "glossy",
+      "matte",
+      "glass"
+    ],
+    "textures": [
+      "none"
+    ]
+  }
+]

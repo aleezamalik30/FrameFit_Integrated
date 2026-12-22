@@ -1,0 +1,3 @@
+export const frameToProduct=f=>({id:f._id,name:f.name,category:'Glasses',price:f.price||0,description:f.description||'',colors:(f.colours||[]).map(c=>c.hex),materials:f.materials?.length?f.materials:['metallic','glossy','matte','glass'],textures:['none'],parts:['frame','lens'],model:f.modelUrl?assetUrl(f.modelUrl):'/models/glasses-aviator.glb',shape:f.type,modelConfig:f.modelConfig||{},imageUrls:f.imageUrls||[],raw:f});
+const API_ORIGIN = new URL((import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '')).origin;
+export const assetUrl = url => url?.startsWith('/uploads/') ? API_ORIGIN + url : url;

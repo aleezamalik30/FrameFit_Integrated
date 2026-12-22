@@ -1,0 +1,22 @@
+{
+  "name": "framefit-database",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FrameFit MongoDB Atlas and Mongoose database module",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "seed": "node scripts/seed.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check index.js && node --check models/User.js && node --check models/Frame.js && node --check models/SavedLook.js && node --check models/Favourite.js && node --check scripts/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^16.4.7",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.3"
+  }
+}

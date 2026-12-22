@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrameFit: AI-Powered Luxury Eyewear</title>
+  <meta name="description" content="Discover precision-fit eyewear from Pakistan's leading fashion labels, with FrameFit AI virtual try-on and interactive 3D previews." />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#18365c',
+              dark: '#0f2440',
+              light: '#244b7d',
+            },
+            ice: {
+              top: '#d9ecfa',
+              mid: '#a6c8e8',
+              bot: '#2f5b8f',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #111827;
+      overflow-x: hidden;
+    }
+
+    /* Icy studio backdrop matching reference templates */
+    .studio-bg {
+      background: linear-gradient(180deg, #e5f2fc 0%, #c6e0f5 42%, #7ea9d4 76%, #2f5b8f 100%);
+    }
+    .studio-bg-soft {
+      background: linear-gradient(180deg, #f0f7fd 0%, #d9ecfa 50%, #9abfe2 100%);
+    }
+    .newsletter-bg {
+      background: linear-gradient(105deg, #0d223b 0%, #244b75 45%, #8cb6d6 80%, #d9ecfa 100%);
+    }
+
+    /* Editorial hairline borders */
+    .hairline {
+      border-color: #d8dee6;
+    }
+
+    /* Smooth AI scanning laser animation */
+    @keyframes scanLine {
+      0% { top: 8%; opacity: 0.2; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 92%; opacity: 0.2; }
+    }
+    .scan-laser {
+      animation: scanLine 2.4s ease-in-out infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.35s ease forwards;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #18365c;
+    }
+
+    /* Glasses floating subtle shadow */
+    .glasses-shadow {
+      filter: drop-shadow(0 18px 20px rgba(10, 30, 58, 0.32));
+    }
+    .glasses-overlay-shadow {
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      --poster-color: transparent;
+      background: transparent;
+    }
+    .hero-orbit {
+      animation: orbit 22s linear infinite;
+      transform-origin: center;
+    }
+    @keyframes orbit {
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+
+  <!-- ===================== TOP NAVIGATION BAR ===================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b hairline">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Left: Logo -->
+      <button onclick="navigateTo('home')" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 hover:text-navy transition flex items-center gap-1.5">
+        <span>FrameFit</span>
+        <span class="text-[8px] sm:text-[9px] font-medium tracking-[0.2em] uppercase text-slate-500 self-end mb-0.5">Pakistan</span>
+      </button>
+
+      <!-- Center: Nav Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-8 text-[11px] font-semibold tracking-[0.12em] uppercase text-slate-600">
+        <button onclick="scrollToSection('about-section')" class="hover:text-navy transition">About</button>
+        <button onclick="scrollToSection('collection-section')" class="hover:text-navy transition">Products</button>
+        <button onclick="scrollToSection('benefits-section')" class="hover:text-navy transition">Benefits</button>
+        <button onclick="scrollToSection('contact-section')" class="hover:text-navy transition">Contact Us</button>
+        <button onclick="openTryOnModal(state.selectedProductId, state.view === 'product')" class="px-3.5 py-1.5 bg-navy text-white hover:bg-navy-dark transition flex items-center gap-1.5">
+          <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+          <span>AI Try-On</span>
+        </button>
+      </nav>
+
+      <!-- Right: Utility Icons -->
+      <div class="flex items-center gap-4 sm:gap-5 text-slate-700">
+        <button onclick="navigateTo('login')" class="hidden sm:inline-flex items-center gap-2 px-3 py-2 border hairline text-[10px] font-bold uppercase tracking-[0.12em] hover:border-navy hover:text-navy transition">
+          <i class="fa-regular fa-user"></i><span id="account-nav-label">Sign in</span>
+        </button>
+        <!-- Favorites / Saved -->
+        <button onclick="openDrawer('favorites')" class="relative p-1.5 hover:text-navy transition" title="Saved Favorites">
+          <i class="fa-regular fa-heart text-lg"></i>
+          <span id="fav-badge" class="hidden absolute -top-0.5 -right-1.5 bg-navy text-white text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full">0</span>
+        </button>
+
+        <!-- Cart / Bag -->
+        <button onclick="openDrawer('cart')" class="relative p-1.5 hover:text-navy transition" title="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping text-lg"></i>
+          <span id="cart-badge" class="hidden absolute -top-0.5 -right-1.5 bg-navy text-white text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" class="md:hidden p-1.5 hover:text-navy transition">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t hairline bg-white px-6 py-4 space-y-3 text-xs font-semibold tracking-widest uppercase">
+      <button onclick="scrollToSection('about-section'); toggleMobileMenu();" class="block w-full text-left py-1.5 hover:text-navy">About</button>
+      <button onclick="scrollToSection('collection-section'); toggleMobileMenu();" class="block w-full text-left py-1.5 hover:text-navy">Products</button>
+      <button onclick="scrollToSection('benefits-section'); toggleMobileMenu();" class="block w-full text-left py-1.5 hover:text-navy">Benefits</button>
+      <button onclick="scrollToSection('contact-section'); toggleMobileMenu();" class="block w-full text-left py-1.5 hover:text-navy">Contact Us</button>
+      <button onclick="navigateTo('login'); toggleMobileMenu();" class="block w-full text-left py-1.5 hover:text-navy">Sign In</button>
+      <button onclick="openTryOnModal(state.selectedProductId, state.view === 'product'); toggleMobileMenu();" class="block w-full text-center py-2.5 bg-navy text-white">
+        <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Launch AI Try-On
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT CONTAINER ===================== -->
+  <main id="app-root" class="min-h-screen"></main>
+
+  <!-- ===================== FOOTER (Editorial Navy #18365c) ===================== -->
+  <footer id="main-footer" class="bg-navy text-white">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 py-14 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+        <div class="lg:col-span-6">
+          <h2 class="text-xl sm:text-2xl font-medium tracking-tight leading-snug max-w-md uppercase">
+            FRAMEFIT BRINGS PERSONAL FIT, MODERN DESIGN, AND A NEW WAY TO DISCOVER EYEWEAR.
+          </h2>
+        </div>
+        <div class="lg:col-span-3 text-xs text-white/75 leading-relaxed space-y-1">
+          <p class="font-semibold text-white uppercase tracking-wider mb-1">Made for Pakistan</p>
+          <p>Thoughtful style, tailored to local tastes.</p>
+          <p>Serving customers nationwide</p>
+          <p>Pakistan</p>
+        </div>
+        <div class="lg:col-span-3 text-xs text-white/75 leading-relaxed space-y-1">
+          <p class="font-semibold text-white uppercase tracking-wider mb-1">Personal fit, anywhere</p>
+          <p>Explore Lahore, Karachi, Islamabad</p>
+          <p>Virtual styling, wherever you are</p>
+          <p>Complimentary delivery over Rs 15,000</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pt-10 items-start">
+        <div class="md:col-span-5 flex flex-col justify-between h-full space-y-8">
+          <div class="text-2xl font-extrabold tracking-tight">FrameFit</div>
+          <div>
+            <p class="text-[10px] uppercase tracking-widest text-white/60 mb-3">Stay Connected</p>
+            <div class="flex items-center gap-2.5">
+              <a href="javascript:void(0)" onclick="showToast('Instagram @framefit.pk')" class="w-8 h-8 border border-white/25 flex items-center justify-center hover:bg-white hover:text-navy transition text-xs"><i class="fa-brands fa-instagram"></i></a>
+              <a href="javascript:void(0)" onclick="showToast('Facebook @framefit.pk')" class="w-8 h-8 border border-white/25 flex items-center justify-center hover:bg-white hover:text-navy transition text-xs"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="javascript:void(0)" onclick="showToast('YouTube FrameFit Studio')" class="w-8 h-8 border border-white/25 flex items-center justify-center hover:bg-white hover:text-navy transition text-xs"><i class="fa-brands fa-youtube"></i></a>
+              <a href="javascript:void(0)" onclick="showToast('X @framefit_pk')" class="w-8 h-8 border border-white/25 flex items-center justify-center hover:bg-white hover:text-navy transition text-xs"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 text-xs space-y-2.5 text-white/75">
+          <p class="text-[10px] uppercase tracking-widest text-white/50 font-semibold mb-3">Shop</p>
+          <button onclick="scrollToSection('collection-section')" class="block hover:text-white transition">Optical Frames</button>
+          <button onclick="scrollToSection('collection-section')" class="block hover:text-white transition">Sunglasses</button>
+          <button onclick="openTryOnModal(state.products[0]?.id)" class="block hover:text-white transition">AI Virtual Try-On</button>
+          <button onclick="openDrawer('favorites')" class="block hover:text-white transition">Saved Favorites</button>
+        </div>
+
+        <div class="md:col-span-2 text-xs space-y-2.5 text-white/75">
+          <p class="text-[10px] uppercase tracking-widest text-white/50 font-semibold mb-3">Collections</p>
+          <button onclick="navigateTo('product', 'ff-01')" class="block hover:text-white transition">J. Heritage Edit</button>
+          <button onclick="navigateTo('product', 'ff-02')" class="block hover:text-white transition">Outfitters Modern</button>
+          <button onclick="navigateTo('product', 'ff-03')" class="block hover:text-white transition">Diners Signature</button>
+          <button onclick="navigateTo('product', 'ff-04')" class="block hover:text-white transition">FrameFit Atelier</button>
+        </div>
+
+        <div class="md:col-span-3 text-xs space-y-2.5 text-white/75">
+          <p class="text-[10px] uppercase tracking-widest text-white/50 font-semibold mb-3">Support</p>
+          <button onclick="openSizeGuideModal()" class="block hover:text-white transition">Size Fit Guide</button>
+          <button onclick="scrollToSection('about-section')" class="block hover:text-white transition">Problem & Solution</button>
+          <button onclick="scrollToSection('contact-section')" class="block hover:text-white transition">Contact Showroom</button>
+        </div>
+      </div>
+
+      <div class="pt-10 mt-10 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-[10px] text-white/50 uppercase tracking-widest gap-2">
+        <span>© 2026 FrameFit. All rights reserved.</span>
+        <span>AI-assisted fit • Thoughtfully selected eyewear</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== DRAWER OVERLAY (Cart & Favorites) ===================== -->
+  <div id="drawer-backdrop" onclick="closeAllDrawers()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-50 hidden"></div>
+
+  <!-- Favorites / Saved Drawer -->
+  <aside id="favorites-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l hairline">
+    <div class="px-6 py-5 border-b hairline flex items-center justify-between">
+      <div>
+        <h3 class="text-sm font-bold tracking-[0.12em] uppercase text-navy">Saved Favorites</h3>
+        <p class="text-[11px] text-slate-500 mt-0.5">Your curated eyewear shortlist</p>
+      </div>
+      <button onclick="closeAllDrawers()" class="p-2 text-slate-500 hover:text-navy transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+    </div>
+    <div id="favorites-drawer-body" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+    <div class="p-6 border-t hairline bg-slate-50">
+      <button onclick="closeAllDrawers(); openTryOnModal(state.favorites[0] || state.products[0]?.id);" class="w-full py-3 bg-navy text-white text-xs font-semibold uppercase tracking-[0.12em] hover:bg-navy-dark transition">
+        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Compare Favorites in AI Try-On
+      </button>
+    </div>
+  </aside>
+
+  <!-- Cart & Checkout Drawer -->
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l hairline">
+    <div class="px-6 py-5 border-b hairline flex items-center justify-between">
+      <div>
+        <h3 id="cart-drawer-title" class="text-sm font-bold tracking-[0.12em] uppercase text-navy">Shopping Bag</h3>
+        <p class="text-[11px] text-slate-500 mt-0.5">Pakistan-wide delivery on orders over Rs 15,000</p>
+      </div>
+      <button onclick="closeAllDrawers()" class="p-2 text-slate-500 hover:text-navy transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+    </div>
+    <div id="cart-drawer-body" class="flex-1 overflow-y-auto p-6"></div>
+    <div id="cart-drawer-footer" class="p-6 border-t hairline bg-slate-50 space-y-3"></div>
+  </aside>
+
+  <!-- ===================== AI VIRTUAL TRY-ON MODAL ===================== -->
+  <div id="ai-tryon-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-6 bg-slate-950/75 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-5xl max-h-[94vh] flex flex-col overflow-hidden border hairline shadow-2xl animate-fade-in">
+      <!-- Modal Header -->
+      <div class="px-5 py-3.5 border-b hairline flex items-center justify-between bg-white">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-navy text-white flex items-center justify-center">
+            <i class="fa-solid fa-expand text-xs"></i>
+          </div>
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold tracking-[0.12em] uppercase text-navy">FrameFit AI Virtual Try-On & Face Scanner</h3>
+            <p class="text-[10px] text-slate-500 uppercase tracking-wider">Interactive frame preview • Guided fit controls</p>
+          </div>
+        </div>
+        <button onclick="closeTryOnModal()" class="p-2 text-slate-500 hover:text-navy transition"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-y-auto">
+        <!-- Left: Camera / Demo Face Canvas -->
+        <div class="lg:col-span-7 relative studio-bg-soft min-h-[380px] sm:min-h-[460px] flex items-center justify-center overflow-hidden select-none border-b lg:border-b-0 lg:border-r hairline">
+          <!-- Mode Switcher Pill -->
+          <div class="absolute top-3 left-3 z-20 flex bg-white/90 border hairline text-[10px] font-semibold uppercase tracking-wider">
+            <button id="btn-mode-demo" onclick="setTryOnSource('demo')" class="px-3 py-1.5 bg-navy text-white">Demo Model</button>
+            <button id="btn-mode-camera" onclick="setTryOnSource('camera')" class="px-3 py-1.5 text-slate-700 hover:text-navy">Live Camera</button>
+          </div>
+
+          <!-- Scan Face Button -->
+          <button onclick="runAiFaceScan()" class="absolute top-3 right-3 z-20 px-3 py-1.5 bg-white/95 border hairline text-navy text-[10px] font-bold uppercase tracking-wider hover:bg-navy hover:text-white transition flex items-center gap-1.5">
+            <i class="fa-solid fa-crosshairs"></i>
+            <span id="scan-btn-text">AI Scan Face</span>
+          </button>
+
+          <!-- Webcam Video (hidden until Live Camera mode) -->
+          <video id="tryon-video" autoplay playsinline muted class="hidden absolute inset-0 w-full h-full object-cover transform scale-x-[-1]"></video>
+
+          <!-- Interactive Demo Face SVG (realistic clean editorial avatar) -->
+          <div id="tryon-demo-face" class="w-full h-full flex items-center justify-center">
+            <svg viewBox="0 0 360 440" class="w-72 sm:w-80 h-auto">
+              <defs>
+                <radialGradient id="skinGrad" cx="50%" cy="40%" r="55%">
+                  <stop offset="0%" stop-color="#f5dfd0" />
+                  <stop offset="65%" stop-color="#e8c7b2" />
+                  <stop offset="100%" stop-color="#d4ab92" />
+                </radialGradient>
+                <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1b2638" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+                <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#18365c" />
+                  <stop offset="100%" stop-color="#0d2038" />
+                </linearGradient>
+              </defs>
+              <!-- Shoulders / Minimalist Collar -->
+              <path d="M50 440 C55 375 110 348 180 348 C250 348 305 375 310 440 Z" fill="url(#shirtGrad)" />
+              <path d="M148 348 L180 392 L212 348 Z" fill="#e5f0fa" opacity="0.15" />
+              <!-- Neck -->
+              <path d="M148 298 L148 355 C148 368 212 368 212 355 L212 298 Z" fill="#dfc0ab" />
+              <ellipse cx="180" cy="306" rx="34" ry="12" fill="#c79e86" opacity="0.45" />
+              <!-- Ears -->
+              <ellipse cx="102" cy="204" rx="11" ry="24" fill="#e2bfa9" />
+              <ellipse cx="258" cy="204" rx="11" ry="24" fill="#e2bfa9" />
+              <!-- Hair back -->
+              <path d="M98 185 C92 98 128 58 180 58 C232 58 268 98 262 185 C255 155 245 120 180 112 C115 120 105 155 98 185 Z" fill="url(#hairGrad)" />
+              <!-- Face shape -->
+              <path d="M108 175 C108 112 252 112 252 175 C252 246 226 306 180 314 C134 306 108 246 108 175 Z" fill="url(#skinGrad)" />
+              <!-- Subtle Hair fringe -->
+              <path d="M104 168 C108 110 142 82 185 82 C228 82 254 114 256 162 C238 130 212 118 180 120 C145 122 120 135 104 168 Z" fill="url(#hairGrad)" />
+              <!-- Eyebrows -->
+              <path d="M126 172 Q144 164 162 170" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M198 170 Q216 164 234 172" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round" />
+              <!-- Eyes -->
+              <ellipse cx="144" cy="196" rx="11" ry="6.5" fill="#ffffff" />
+              <circle cx="144" cy="196" r="4.6" fill="#2c221e" />
+              <circle cx="145.5" cy="194.5" r="1.4" fill="#ffffff" />
+              <path d="M132 194 Q144 186 156 194" fill="none" stroke="#1e293b" stroke-width="2" />
+
+              <ellipse cx="216" cy="196" rx="11" ry="6.5" fill="#ffffff" />
+              <circle cx="216" cy="196" r="4.6" fill="#2c221e" />
+              <circle cx="217.5" cy="194.5" r="1.4" fill="#ffffff" />
+              <path d="M204 194 Q216 186 228 194" fill="none" stroke="#1e293b" stroke-width="2" />
+
+              <!-- Nose -->
+              <path d="M180 196 L176 238 Q180 245 186 240" fill="none" stroke="#c69c84" stroke-width="2" stroke-linecap="round" />
+              <!-- Lips -->
+              <path d="M161 268 Q180 264 199 268 Q180 280 161 268 Z" fill="#c9857c" opacity="0.85" />
+              <path d="M161 268 Q180 271 199 268" fill="none" stroke="#a6645c" stroke-width="1.2" />
+            </svg>
+          </div>
+
+          <!-- Draggable / Scalable Glasses SVG Overlay -->
+          <div id="tryon-glasses-overlay" class="absolute z-10 cursor-move touch-none glasses-overlay-shadow" style="left: 50%; top: 44%; transform: translate(-50%, -50%) scale(1);">
+            <div id="tryon-glasses-svg" class="w-44 sm:w-52 pointer-events-none"></div>
+          </div>
+
+          <!-- AI Scanning Reticle Overlay -->
+          <div id="ai-scan-overlay" class="hidden absolute inset-0 z-20 pointer-events-none">
+            <div class="absolute inset-8 sm:inset-14 border border-navy/60">
+              <!-- Corner ticks -->
+              <span class="absolute -top-0.5 -left-0.5 w-5 h-5 border-t-2 border-l-2 border-navy"></span>
+              <span class="absolute -top-0.5 -right-0.5 w-5 h-5 border-t-2 border-r-2 border-navy"></span>
+              <span class="absolute -bottom-0.5 -left-0.5 w-5 h-5 border-b-2 border-l-2 border-navy"></span>
+              <span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 border-b-2 border-r-2 border-navy"></span>
+              <!-- Scanning laser -->
+              <div class="scan-laser absolute left-0 right-0 h-0.5 bg-cyan-400 shadow-[0_0_12px_#22d3ee]"></div>
+              <!-- Facial Landmark Dots -->
+              <div class="w-2 h-2 bg-cyan-300 rounded-full absolute top-[38%] left-[38%]"></div>
+              <div class="w-2 h-2 bg-cyan-300 rounded-full absolute top-[38%] right-[38%]"></div>
+              <div class="w-2 h-2 bg-cyan-300 rounded-full absolute top-[55%] left-[50%] -translate-x-1/2"></div>
+              <div class="w-1.5 h-1.5 bg-navy rounded-full absolute bottom-[24%] left-[42%]"></div>
+              <div class="w-1.5 h-1.5 bg-navy rounded-full absolute bottom-[24%] right-[42%]"></div>
+            </div>
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-navy/90 text-white px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em]">
+              Simulating facial landmark scan...
+            </div>
+          </div>
+
+          <!-- Helper Hint -->
+          <div class="absolute bottom-3 left-3 z-20 bg-white/85 px-2.5 py-1 text-[10px] text-slate-600 border hairline">
+            <i class="fa-solid fa-up-down-left-right mr-1 text-navy"></i> Drag glasses to adjust fit
+          </div>
+        </div>
+
+        <!-- Right: AI Analysis & Frame Controls -->
+        <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between bg-white space-y-5">
+          <div class="space-y-5">
+            <!-- AI Scan Results Card -->
+            <div id="ai-results-card" class="border hairline p-4 bg-slate-50/70">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-navy flex items-center gap-1.5">
+                  <i class="fa-solid fa-microchip"></i> Fit Preview Insights
+                </span>
+                <span id="ai-match-badge" class="text-[10px] font-bold bg-navy text-white px-2 py-0.5 uppercase tracking-wider">Demo Preview</span>
+              </div>
+              <p class="text-[9px] text-slate-400 mt-2">Illustrative demo results only; confirm prescription and fit with an optician.</p>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-white border hairline p-2">
+                  <p class="text-[9px] text-slate-400 uppercase tracking-wider">Face Shape</p>
+                  <p id="ai-face-shape" class="text-xs font-bold text-slate-900 mt-0.5">Oval</p>
+                </div>
+                <div class="bg-white border hairline p-2">
+                  <p class="text-[9px] text-slate-400 uppercase tracking-wider">Est. PD</p>
+                  <p id="ai-pd" class="text-xs font-bold text-slate-900 mt-0.5">63 mm</p>
+                </div>
+                <div class="bg-white border hairline p-2">
+                  <p class="text-[9px] text-slate-400 uppercase tracking-wider">Best Size</p>
+                  <p id="ai-best-size" class="text-xs font-bold text-navy mt-0.5">Medium</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Select Frame from Catalog -->
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500 mb-2">Switch Frame</p>
+              <div id="tryon-product-list" class="grid grid-cols-3 gap-2 max-h-40 overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- Active Frame Details & Controls -->
+            <div class="border-t hairline pt-4 space-y-3">
+              <div class="flex items-start justify-between">
+                <div>
+                  <p id="tryon-frame-name" class="text-sm font-bold uppercase text-navy">J. NOOR TITANIUM</p>
+                  <p id="tryon-frame-price" class="text-xs font-semibold text-slate-600">Rs 24,900</p>
+                </div>
+                <div id="tryon-color-buttons" class="flex gap-1.5"></div>
+              </div>
+
+              <!-- Scale Slider -->
+              <div>
+                <div class="flex justify-between text-[10px] uppercase tracking-wider text-slate-500 mb-1">
+                  <span>Frame Scale / Width</span>
+                  <span id="tryon-scale-val">100%</span>
+                </div>
+                <input id="tryon-scale-slider" type="range" min="0.7" max="1.35" step="0.02" value="1" oninput="updateTryOnScale(this.value)" class="w-full accent-navy cursor-pointer" />
+              </div>
+
+              <!-- Quick Size Pills -->
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] uppercase tracking-wider text-slate-500 mr-1">Size:</span>
+                <button onclick="setTryOnSize('S')" id="tryon-size-S" class="px-3 py-1 border hairline text-[11px] font-semibold hover:border-navy">S</button>
+                <button onclick="setTryOnSize('M')" id="tryon-size-M" class="px-3 py-1 border border-navy bg-navy text-white text-[11px] font-semibold">M</button>
+                <button onclick="setTryOnSize('L')" id="tryon-size-L" class="px-3 py-1 border hairline text-[11px] font-semibold hover:border-navy">L</button>
+                <button onclick="resetTryOnPosition()" class="ml-auto text-[10px] uppercase tracking-wider text-slate-500 hover:text-navy underline">Reset Fit</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-2 gap-2.5 pt-2">
+            <button onclick="toggleFavoriteFromTryOn()" class="py-3 border border-navy text-navy text-[11px] font-bold uppercase tracking-wider hover:bg-slate-50 transition flex items-center justify-center gap-1.5">
+              <i id="tryon-fav-icon" class="fa-regular fa-heart"></i>
+              <span>Save Look</span>
+            </button>
+            <button onclick="addFromTryOnToCart()" class="py-3 bg-navy text-white text-[11px] font-bold uppercase tracking-wider hover:bg-navy-dark transition">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SIZE FIT GUIDE MODAL ===================== -->
+  <div id="size-guide-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-lg border hairline p-6 sm:p-8 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between pb-4 border-b hairline">
+        <h3 class="text-sm font-bold uppercase tracking-[0.12em] text-navy">Size & Fit Guide</h3>
+        <button onclick="closeSizeGuideModal()" class="text-slate-500 hover:text-navy"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="py-5 space-y-4 text-xs text-slate-600 leading-relaxed">
+        <p>Use our AI Face Scanner for automatic sizing, or match your preferred frame width below:</p>
+        <table class="w-full text-left border-collapse border hairline text-[11px]">
+          <thead>
+            <tr class="bg-slate-50 text-navy uppercase tracking-wider">
+              <th class="p-2.5 border hairline">Size</th>
+              <th class="p-2.5 border hairline">Total Width</th>
+              <th class="p-2.5 border hairline">Lens Width</th>
+              <th class="p-2.5 border hairline">Bridge</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-2.5 border hairline font-bold text-slate-900">S (Small)</td>
+              <td class="p-2.5 border hairline">130 – 134 mm</td>
+              <td class="p-2.5 border hairline">48 – 49 mm</td>
+              <td class="p-2.5 border hairline">18 – 19 mm</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border hairline font-bold text-slate-900">M (Medium)</td>
+              <td class="p-2.5 border hairline">135 – 141 mm</td>
+              <td class="p-2.5 border hairline">50 – 52 mm</td>
+              <td class="p-2.5 border hairline">19 – 21 mm</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border hairline font-bold text-slate-900">L (Large)</td>
+              <td class="p-2.5 border hairline">142 – 148 mm</td>
+              <td class="p-2.5 border hairline">53 – 55 mm</td>
+              <td class="p-2.5 border hairline">20 – 22 mm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <button onclick="closeSizeGuideModal(); openTryOnModal(state.selectedProductId, state.view === 'product');" class="w-full py-3 bg-navy text-white text-xs font-semibold uppercase tracking-widest hover:bg-navy-dark transition">
+        Auto-Measure With AI Camera
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================== FRAMEFIT STOREFRONT APPLICATION ===================== -->
+  <script>
+    // ---------- DEFAULT CATALOG DATA ----------
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'ff-01',
+        code: 'FF-01',
+        series: 'J. Heritage Edit',
+        name: 'J. NOOR TITANIUM',
+        price: 24900,
+        category: 'Optical Frames',
+        style: 'rimless',
+        description: 'A refined titanium silhouette with featherlight comfort and an understated finish for every day.',
+        sizes: ['S', 'M', 'L'],
+        colors: [
+          { name: 'SILVER', hex: '#7b8794', lens: 'rgba(209, 232, 250, 0.25)' },
+          { name: 'BLACK', hex: '#1a1f28', lens: 'rgba(180, 200, 220, 0.2)' },
+          { name: 'BROWN', hex: '#6e4c36', lens: 'rgba(220, 205, 185, 0.2)' },
+        ],
+        material: 'Lightweight titanium frame with flexible temples and soft, adjustable nose pads.',
+        lensInfo: 'Clear prescription-ready lenses with UV400 protection and an optional blue-light filter.',
+        measurements: 'Lens Width: 51mm  •  Bridge: 20mm  •  Temple Length: 145mm  •  Weight: 12g',
+        fitGuide: 'A versatile fit for oval, square, and heart-shaped faces. Adjustable nose pads help fine-tune the bridge.',
+      },
+      {
+        id: 'ff-02',
+        code: 'FF-02',
+        series: 'Outfitters Modern',
+        name: 'OUTFITTERS MONO',
+        price: 18900,
+        category: 'Optical Frames',
+        style: 'bold',
+        description: 'Confident, clean-lined acetate with a balanced fit and considered brushed-metal accents.',
+        sizes: ['S', 'M', 'L'],
+        colors: [
+          { name: 'BLACK', hex: '#14171c', lens: 'rgba(210, 230, 248, 0.2)' },
+          { name: 'BROWN', hex: '#5c3c24', lens: 'rgba(225, 200, 175, 0.22)' },
+          { name: 'NAVY', hex: '#18365c', lens: 'rgba(180, 210, 240, 0.25)' },
+        ],
+        material: 'Polished acetate with reinforced temples and smooth, durable hinges.',
+        lensInfo: 'Prescription-ready optical lenses with anti-reflective and UV-protective options.',
+        measurements: 'Lens Width: 52mm  •  Bridge: 21mm  •  Temple Length: 146mm  •  Weight: 26g',
+        fitGuide: 'A structured shape that brings definition to round and oval faces.',
+      },
+      {
+        id: 'ff-03',
+        code: 'FF-03',
+        series: 'Diners Signature',
+        name: 'DINERS STRUCTURE',
+        price: 22500,
+        category: 'Optical Frames',
+        style: 'geometric',
+        description: 'A precise geometric profile with a light feel and a quietly confident point of view.',
+        sizes: ['S', 'M', 'L'],
+        colors: [
+          { name: 'CHROME', hex: '#4b5563', lens: 'rgba(215, 235, 250, 0.25)' },
+          { name: 'BLACK', hex: '#111827', lens: 'rgba(190, 210, 230, 0.22)' },
+          { name: 'SILVER', hex: '#8c99a6', lens: 'rgba(220, 240, 255, 0.25)' },
+        ],
+        material: 'Precision-finished stainless steel with beveled rims and soft-touch temple tips.',
+        lensInfo: 'Durable, scratch-resistant lenses with a protective UV coating.',
+        measurements: 'Lens Width: 50mm  •  Bridge: 19mm  •  Temple Length: 144mm  •  Weight: 16g',
+        fitGuide: 'Angular lines complement oval, heart, and diamond face shapes.',
+      },
+      {
+        id: 'ff-04',
+        code: 'FF-04',
+        series: 'FrameFit Atelier',
+        name: 'LUMEN GOLD WIRE',
+        price: 20500,
+        category: 'Optical Frames',
+        style: 'wire',
+        description: 'An airy champagne-gold frame that brings a timeless finish to an easy everyday fit.',
+        sizes: ['S', 'M', 'L'],
+        colors: [
+          { name: 'GOLD', hex: '#b69148', lens: 'rgba(255, 245, 220, 0.18)' },
+          { name: 'SILVER', hex: '#8b97a6', lens: 'rgba(215, 235, 250, 0.2)' },
+          { name: 'BLACK', hex: '#1f242c', lens: 'rgba(200, 215, 230, 0.2)' },
+        ],
+        material: 'Fine metal construction with a polished bridge and adjustable nose pads.',
+        lensInfo: 'Clear optical lenses with anti-glare treatment and UV protection.',
+        measurements: 'Lens Width: 49mm  •  Bridge: 20mm  •  Temple Length: 145mm  •  Weight: 13g',
+        fitGuide: 'Softly rounded lenses balance square and rectangular features.',
+      },
+      {
+        id: 'ff-05',
+        code: 'FF-05',
+        series: 'J. Sun Edit',
+        name: 'J. AZURE SHIELD',
+        price: 16900,
+        category: 'Sunglasses',
+        style: 'shield',
+        description: 'An expressive shield shape with cool blue lenses made for bright days and bold escapes.',
+        sizes: ['M', 'L'],
+        colors: [
+          { name: 'ICE BLUE', hex: '#28527a', lens: 'rgba(90, 155, 210, 0.38)' },
+          { name: 'BLACK', hex: '#151921', lens: 'rgba(40, 55, 75, 0.42)' },
+          { name: 'SILVER', hex: '#6c7c8c', lens: 'rgba(130, 170, 210, 0.32)' },
+        ],
+        material: 'Lightweight alloy front with comfortable, flexible temples.',
+        lensInfo: 'Tinted UV400 lenses for everyday protection in bright conditions.',
+        measurements: 'Lens Width: 54mm  •  Bridge: 18mm  •  Temple Length: 147mm  •  Weight: 19g',
+        fitGuide: 'A modern wrap shape designed for medium to large face widths.',
+      },
+      {
+        id: 'ff-06',
+        code: 'FF-06',
+        series: 'Pakistan Edit',
+        name: 'AERO MATTE',
+        price: 14900,
+        category: 'Optical Frames',
+        style: 'rimless',
+        description: 'A pared-back, modern frame with a light profile and a calm matte finish.',
+        sizes: ['S', 'M', 'L'],
+        colors: [
+          { name: 'MATTE NAVY', hex: '#18365c', lens: 'rgba(195, 225, 250, 0.22)' },
+          { name: 'BLACK', hex: '#1c2026', lens: 'rgba(185, 205, 225, 0.22)' },
+          { name: 'SILVER', hex: '#7f8c9a', lens: 'rgba(210, 230, 250, 0.25)' },
+        ],
+        material: 'Lightweight composite frame with a refined matte finish and flexible hinges.',
+        lensInfo: 'Clear prescription-ready lenses with an optional screen-comfort filter.',
+        measurements: 'Lens Width: 51mm  •  Bridge: 19mm  •  Temple Length: 144mm  •  Weight: 11g',
+        fitGuide: 'A clean, versatile fit for round, oval, and heart-shaped faces.',
+      },
+    ];
+
+    // ---------- STATE & LOCALSTORAGE PERSISTENCE ----------
+    const STORAGE_KEY = 'framefit_app_state_v1';
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            products: parsed.products && parsed.products.length ? parsed.products : DEFAULT_PRODUCTS,
+            favorites: parsed.favorites || ['ff-01'],
+            cart: parsed.cart || [],
+            orders: [],
+            subscribers: [],
+            view: 'home',
+            user: parsed.user || null,
+            loginMode: 'signin',
+            selectedProductId: 'ff-01',
+            selectedSize: 'M',
+            selectedColorIndex: 0,
+            activeSlide: 0,
+            editingProductId: null,
+          };
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+      return {
+        products: [...DEFAULT_PRODUCTS],
+        favorites: ['ff-01'],
+        cart: [],
+        orders: [
+          {
+            id: 'FF-ORD-1042',
+            customer: 'Amina Tariq',
+            email: 'amina@example.com',
+            city: 'Islamabad',
+            total: 24900,
+            items: [{ name: 'J. NOOR TITANIUM', size: 'M', color: 'SILVER', qty: 1, price: 24900 }],
+            date: '2026-12-20',
+            status: 'Confirmed',
+          },
+        ],
+        subscribers: ['sana@example.pk', 'hamza@example.pk'],
+        view: 'home',
+        user: null,
+        loginMode: 'signin',
+        selectedProductId: 'ff-01',
+        selectedSize: 'M',
+        selectedColorIndex: 0,
+        activeSlide: 0,
+        editingProductId: null,
+      };
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            products: state.products,
+            favorites: state.favorites,
+            cart: state.cart,
+            orders: state.orders,
+            subscribers: state.subscribers,
+            user: state.user,
+          })
+        );
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    // ---------- HIGH-CRAFT SVG EYEWEAR GENERATOR ----------
+    function renderGlassesSVG(style = 'rimless', strokeColor = '#1a1f28', lensFill = 'rgba(209,232,250,0.22)', viewAngle = 'front') {
+      const skew = viewAngle === 'angle' ? 'transform="skewY(-5) scale(0.95, 1)"' : viewAngle === 'side' ? 'transform="scale(0.85, 1)"' : '';
+      if (viewAngle === 'side') {
+        return `
+          <svg viewBox="0 0 360 150" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M55 56 L265 56 C292 56 305 68 308 98" stroke="${strokeColor}" stroke-width="5" stroke-linecap="round"/>
+            <path d="M55 56 L78 56 L74 106 L52 100 Z" fill="${lensFill}" stroke="${strokeColor}" stroke-width="4.5"/>
+            <path d="M68 72 L52 72" stroke="${strokeColor}" stroke-width="3.5"/>
+            <circle cx="96" cy="56" r="4" fill="${strokeColor}"/>
+          </svg>
+        `;
+      }
+
+      if (style === 'bold') {
+        return `
+          <svg viewBox="0 0 380 140" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" ${skew}>
+            <path d="M22 46 H48 M332 46 H358" stroke="${strokeColor}" stroke-width="9" stroke-linecap="round"/>
+            <rect x="44" y="24" width="122" height="92" rx="18" fill="${lensFill}" stroke="${strokeColor}" stroke-width="14"/>
+            <rect x="214" y="24" width="122" height="92" rx="18" fill="${lensFill}" stroke="${strokeColor}" stroke-width="14"/>
+            <path d="M166 50 Q190 40 214 50" stroke="${strokeColor}" stroke-width="12" stroke-linecap="round"/>
+            <rect x="52" y="42" width="14" height="5" fill="#d4af37" opacity="0.85"/>
+            <rect x="314" y="42" width="14" height="5" fill="#d4af37" opacity="0.85"/>
+          </svg>
+        `;
+      }
+
+      if (style === 'geometric') {
+        return `
+          <svg viewBox="0 0 380 140" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" ${skew}>
+            <path d="M20 44 L52 46 M328 46 L360 44" stroke="${strokeColor}" stroke-width="5"/>
+            <polygon points="40,34 95,46 168,38 158,96 108,112 58,90" fill="${lensFill}" stroke="${strokeColor}" stroke-width="5.5" stroke-linejoin="round"/>
+            <polygon points="340,34 285,46 212,38 222,96 272,112 322,90" fill="${lensFill}" stroke="${strokeColor}" stroke-width="5.5" stroke-linejoin="round"/>
+            <path d="M168 48 Q190 36 212 48" stroke="${strokeColor}" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M55 48 L120 46" stroke="${strokeColor}" stroke-width="2" opacity="0.6"/>
+          </svg>
+        `;
+      }
+
+      if (style === 'wire') {
+        return `
+          <svg viewBox="0 0 380 140" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" ${skew}>
+            <path d="M26 52 H50 M330 52 H354" stroke="${strokeColor}" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M50 56 C50 24 166 20 166 56 C166 98 144 116 108 116 C72 116 50 98 50 56 Z" fill="${lensFill}" stroke="${strokeColor}" stroke-width="3.5"/>
+            <path d="M214 56 C214 20 330 24 330 56 C330 98 308 116 272 116 C236 116 214 98 214 56 Z" fill="${lensFill}" stroke="${strokeColor}" stroke-width="3.5"/>
+            <path d="M166 52 Q190 36 214 52" stroke="${strokeColor}" stroke-width="3.2" stroke-linecap="round"/>
+            <ellipse cx="163" cy="68" rx="4" ry="7" fill="rgba(255,255,255,0.6)" stroke="${strokeColor}" stroke-width="1.2"/>
+            <ellipse cx="217" cy="68" rx="4" ry="7" fill="rgba(255,255,255,0.6)" stroke="${strokeColor}" stroke-width="1.2"/>
+          </svg>
+        `;
+      }
+
+      if (style === 'shield') {
+        return `
+          <svg viewBox="0 0 380 140" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" ${skew}>
+            <path d="M18 46 H42 M338 46 H362" stroke="${strokeColor}" stroke-width="10" stroke-linecap="round"/>
+            <path d="M40 32 H340 L330 96 Q290 112 220 100 L190 74 L160 100 Q90 112 50 96 Z" fill="${lensFill}" stroke="${strokeColor}" stroke-width="7" stroke-linejoin="round"/>
+            <line x1="70" y1="42" x2="145" y2="42" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+            <line x1="230" y1="42" x2="310" y2="42" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+          </svg>
+        `;
+      }
+
+      // Default: rimless geometric frame
+      return `
+        <svg viewBox="0 0 380 140" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" ${skew}>
+          <path d="M22 48 H48 M332 48 H358" stroke="${strokeColor}" stroke-width="4" stroke-linecap="round"/>
+          <path d="M48 48 L64 26 H148 L168 46 L160 96 L128 114 H80 L54 94 Z" fill="${lensFill}" stroke="${strokeColor}" stroke-width="3.8" stroke-linejoin="round"/>
+          <path d="M212 46 L232 26 H316 L332 48 L326 94 L300 114 H252 L220 96 Z" fill="${lensFill}" stroke="${strokeColor}" stroke-width="3.8" stroke-linejoin="round"/>
+          <path d="M168 48 Q190 36 212 48" stroke="${strokeColor}" stroke-width="3.6" stroke-linecap="round"/>
+          <ellipse cx="164" cy="66" rx="4" ry="8" fill="rgba(255,255,255,0.65)" stroke="${strokeColor}" stroke-width="1.2"/>
+          <ellipse cx="216" cy="66" rx="4" ry="8" fill="rgba(255,255,255,0.65)" stroke="${strokeColor}" stroke-width="1.2"/>
+          <line x1="74" y1="38" x2="108" y2="38" stroke="#ffffff" stroke-width="2" opacity="0.55" stroke-linecap="round"/>
+          <line x1="242" y1="38" x2="276" y2="38" stroke="#ffffff" stroke-width="2" opacity="0.55" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    // ---------- NAVIGATION & RENDERING ----------
+    function navigateTo(view, productId = null) {
+      state.view = view;
+      if (productId) {
+        state.selectedProductId = productId;
+        state.selectedColorIndex = 0;
+        state.selectedSize = 'M';
+        state.activeSlide = 0;
+      }
+      updateHeaderBadges();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function formatPrice(amount) {
+      return `Rs ${Number(amount).toLocaleString('en-PK')}`;
+    }
+
+    function scrollToSection(sectionId) {
+      if (state.view !== 'home') {
+        state.view = 'home';
+        renderApp();
+        setTimeout(() => {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      } else {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function updateHeaderBadges() {
+      const favBadge = document.getElementById('fav-badge');
+      const cartBadge = document.getElementById('cart-badge');
+      const accountLabel = document.getElementById('account-nav-label');
+
+      if (state.favorites.length > 0) {
+        favBadge.textContent = state.favorites.length;
+        favBadge.classList.remove('hidden');
+      } else {
+        favBadge.classList.add('hidden');
+      }
+
+      const cartQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      if (cartQty > 0) {
+        cartBadge.textContent = cartQty;
+        cartBadge.classList.remove('hidden');
+      } else {
+        cartBadge.classList.add('hidden');
+      }
+
+      if (accountLabel) accountLabel.textContent = state.user ? state.user.email.split('@')[0] : 'Sign in';
+    }
+
+    function renderApp() {
+      const root = document.getElementById('app-root');
+      const footer = document.getElementById('main-footer');
+
+      if (state.view === 'home') {
+        footer.classList.remove('hidden');
+        root.innerHTML = renderHomeView();
+      } else if (state.view === 'product') {
+        footer.classList.remove('hidden');
+        root.innerHTML = renderProductDetailView();
+      } else if (state.view === 'login') {
+        footer.classList.add('hidden');
+        root.innerHTML = renderLoginView();
+      }
+      updateHeaderBadges();
+    }
+
+    // ---------- HOME / COLLECTION VIEW ----------
+    function renderProductCard(product) {
+      const isFav = state.favorites.includes(product.id);
+      const color = product.colors[0] || { hex: '#1a1f28', lens: 'rgba(209,232,250,0.22)' };
+      return `
+        <article class="group flex flex-col">
+          <div onclick="navigateTo('product', '${product.id}')" class="relative studio-bg aspect-[4/4.3] w-full flex items-center justify-center p-8 sm:p-10 cursor-pointer overflow-hidden">
+            <!-- Heart / Save Toggle -->
+            <button onclick="event.stopPropagation(); toggleFavorite('${product.id}')" class="absolute top-3 right-3 z-10 w-8 h-8 bg-white/85 hover:bg-white flex items-center justify-center transition ${isFav ? 'text-navy' : 'text-slate-500'}" title="${isFav ? 'Remove from Favorites' : 'Save to Favorites'}">
+              <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart text-xs"></i>
+            </button>
+            <!-- Quick AI Try-On Button -->
+            <button onclick="event.stopPropagation(); openTryOnModal('${product.id}', true)" class="absolute bottom-3 left-3 z-10 px-2.5 py-1 bg-white/90 hover:bg-navy hover:text-white text-navy text-[9px] font-bold uppercase tracking-widest transition flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> AI Try-On
+            </button>
+            <!-- Eyewear SVG -->
+            <div class="w-full max-w-[260px] transform group-hover:scale-105 transition-transform duration-500 glasses-shadow">
+              ${renderGlassesSVG(product.style, color.hex, color.lens)}
+            </div>
+          </div>
+
+          <div class="pt-3 flex items-center justify-between text-[11px] font-bold tracking-wider uppercase text-slate-900">
+            <button onclick="navigateTo('product', '${product.id}')" class="hover:text-navy transition text-left">${product.name}</button>
+            <span class="text-slate-700">${formatPrice(product.price)}</span>
+          </div>
+
+          <button onclick="addToCart('${product.id}', 'M', '${color.name}')" class="mt-2.5 w-full py-2.5 border hairline text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-700 hover:bg-navy hover:text-white hover:border-navy transition">
+            Add to Cart
+          </button>
+        </article>
+      `;
+    }
+
+    function renderHomeView() {
+      const heroProduct = state.products[0] || DEFAULT_PRODUCTS[0];
+      return `
+        <div class="animate-fade-in">
+          <!-- EDITORIAL HERO -->
+          <section class="relative overflow-hidden border-b hairline bg-[#eff7fc]">
+            <div class="absolute inset-0 pointer-events-none opacity-60" style="background:radial-gradient(ellipse at 78% 44%,#b9d8ef 0%,transparent 48%),linear-gradient(115deg,#f6fbff 0%,#e5f1fa 54%,#c4dced 100%)"></div>
+            <div class="relative max-w-[1440px] mx-auto px-6 sm:px-10 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-5 items-center min-h-[590px]">
+              <div class="lg:col-span-5 space-y-7 z-10">
+                <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-navy flex items-center gap-3">
+                  <span class="w-8 h-px bg-navy"></span> AI-powered luxury eyewear, made personal
+                </p>
+                <h1 class="text-[3.15rem] sm:text-6xl xl:text-[5rem] font-semibold tracking-[-0.065em] text-[#102b49] leading-[0.98]">
+                  See your<br />next <span class="text-[#5e87ac] italic font-light">point of view.</span>
+                </h1>
+                <p class="text-sm sm:text-base text-slate-600 max-w-md leading-7">
+                  Meet the frame that feels like you. Explore a considered edit of Pakistani eyewear, previewed in 3D and tailored to your fit.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-1">
+                  <button onclick="scrollToSection('collection-section')" class="px-7 py-3.5 bg-navy text-white text-[10px] font-bold uppercase tracking-[0.16em] hover:bg-navy-dark transition flex items-center gap-2">
+                    Discover the collection <i class="fa-solid fa-arrow-right-long"></i>
+                  </button>
+                  <button onclick="openTryOnModal('${heroProduct.id}')" class="px-6 py-3.5 border border-navy/35 text-navy text-[10px] font-bold uppercase tracking-[0.16em] hover:bg-white transition">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Try on virtually
+                  </button>
+                </div>
+                <div class="flex items-center gap-5 pt-5 text-[9px] uppercase tracking-[0.15em] text-slate-500">
+                  <span class="flex items-center gap-2"><i class="fa-solid fa-cube text-navy"></i> Interactive 3D</span>
+                  <span class="w-px h-4 bg-slate-300"></span>
+                  <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-navy"></i> Curated in Pakistan</span>
+                </div>
+              </div>
+              <div class="lg:col-span-7 relative min-h-[360px] sm:min-h-[475px] flex items-center justify-center">
+                <div class="absolute w-[min(90vw,490px)] aspect-square rounded-full border border-white/80 shadow-[0_30px_90px_rgba(24,54,92,.12)]"></div>
+                <div class="hero-orbit absolute w-[min(95vw,550px)] aspect-square rounded-full border border-dashed border-navy/20"></div>
+                <div class="relative z-10 w-full h-[330px] sm:h-[450px] max-w-[640px]">
+                  <div class="absolute top-3 left-4 z-20 text-[9px] uppercase tracking-[0.2em] text-navy/70">FrameFit / 3D studio</div>
+                  <model-viewer src="/uploads/models/glasses-aviator.glb" environment-image="neutral" alt="Explore a FrameFit eyewear frame in interactive 3D" camera-controls auto-rotate rotation-per-second="16deg" shadow-intensity="0.7" exposure="1.05" interaction-prompt="when-focused" class="relative z-10"></model-viewer>
+                  <button onclick="navigateTo('product', '${heroProduct.id}')" class="absolute bottom-3 right-3 z-20 px-4 py-2.5 bg-white/90 border border-white text-navy text-[9px] font-bold uppercase tracking-[0.14em] shadow-lg hover:bg-navy hover:text-white transition">
+                    ${heroProduct.name} · ${formatPrice(heroProduct.price)} <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i>
+                  </button>
+                </div>
+                <div class="absolute top-[18%] right-0 sm:right-5 z-20 bg-white/85 backdrop-blur px-4 py-3 shadow-md border border-white/90">
+                  <p class="text-[8px] uppercase tracking-[0.16em] text-slate-400">Crafted for your comfort</p>
+                  <p class="text-xs font-semibold text-navy mt-1">A better fit starts here.</p>
+                </div>
+                <div class="absolute bottom-[12%] left-0 sm:left-4 z-20 w-32 h-24 bg-white/90 backdrop-blur p-3 shadow-md border border-white/90">
+                  <p class="text-[8px] uppercase tracking-[0.14em] text-slate-400">Drag to explore</p>
+                  <div class="mt-2 w-full h-9">${renderGlassesSVG(heroProduct.style, heroProduct.colors[0].hex, heroProduct.colors[0].lens, 'side')}</div>
+                  <p class="text-[8px] font-semibold text-navy mt-1">360° frame view</p>
+                </div>
+              </div>
+            </div>
+            <div class="relative border-t border-white/80 bg-white/60">
+              <div class="max-w-[1440px] mx-auto px-6 sm:px-10 py-5 flex flex-wrap items-center justify-between gap-5 text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                <span>Discover labels you know</span><span class="text-slate-800 text-sm font-bold tracking-normal">J.</span><span class="text-slate-800 text-xs font-bold tracking-[0.12em]">OUTFITTERS</span><span class="text-slate-800 text-sm font-extrabold tracking-tight">DINERS</span><span class="text-slate-800 text-xs font-bold tracking-[0.1em]">FRAMEFIT ATELIER</span><span>Selected for Pakistan</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- MORE IN THIS COLLECTION (3-Column Grid matching collection.PNG) -->
+          <section id="collection-section" class="max-w-[1440px] mx-auto px-6 sm:px-10 py-16 sm:py-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400 mb-1">(You May Also Like)</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight uppercase text-navy">More In This Collection</h2>
+              </div>
+              <button onclick="openTryOnModal('${heroProduct.id}')" class="self-start sm:self-auto px-5 py-2.5 border hairline text-[10px] font-bold uppercase tracking-[0.14em] text-slate-700 hover:border-navy hover:text-navy transition">
+                Try All With AI Camera
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10">
+              ${state.products.map(renderProductCard).join('')}
+            </div>
+          </section>
+
+          <!-- ABOUT / PROBLEM / SOLUTION SECTION -->
+          <section id="about-section" class="bg-slate-50 border-y hairline py-16 sm:py-20">
+            <div class="max-w-[1440px] mx-auto px-6 sm:px-10">
+              <div class="max-w-2xl mb-12">
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-navy mb-2">The FrameFit difference</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight uppercase text-slate-900">
+                  A more considered way to find your frame.
+                </h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white border hairline p-7 space-y-3">
+                  <div class="w-9 h-9 bg-slate-100 text-navy flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-eye"></i>
+                  </div>
+                  <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-navy">01 / About</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    FrameFit brings a carefully selected mix of Pakistani eyewear labels and timeless silhouettes into one easy-to-explore studio.
+                  </p>
+                </div>
+
+                <div class="bg-white border hairline p-7 space-y-3">
+                  <div class="w-9 h-9 bg-slate-100 text-navy flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                  </div>
+                  <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-navy">02 / Problem</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Buying glasses online is difficult because users can’t accurately visualize fit, size, or style on their face. This leads to confusion, poor purchase decisions, and high return rates.
+                  </p>
+                </div>
+
+                <div class="bg-white border hairline p-7 space-y-3">
+                  <div class="w-9 h-9 bg-navy text-white flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  </div>
+                  <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-navy">03 / Solution</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Preview selected frames in 3D, explore proportions, and use virtual try-on tools to make a more confident choice from home.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BENEFITS SECTION -->
+          <section id="benefits-section" class="max-w-[1440px] mx-auto px-6 sm:px-10 py-16 sm:py-20">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+              <div class="border hairline p-6">
+                <i class="fa-solid fa-crosshairs text-navy text-xl mb-3"></i>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-900">Personal fit guidance</p>
+                <p class="text-[11px] text-slate-500 mt-1">Explore proportions and size suggestions</p>
+              </div>
+              <div class="border hairline p-6">
+                <i class="fa-solid fa-heart text-navy text-xl mb-3"></i>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-900">Save & Compare</p>
+                <p class="text-[11px] text-slate-500 mt-1">Bookmark looks in your personal drawer</p>
+              </div>
+              <div class="border hairline p-6">
+                <i class="fa-solid fa-feather text-navy text-xl mb-3"></i>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-900">Pakistani labels</p>
+                <p class="text-[11px] text-slate-500 mt-1">A local edit from J., Outfitters & Diners</p>
+              </div>
+              <div class="border hairline p-6">
+                <i class="fa-solid fa-shield-halved text-navy text-xl mb-3"></i>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-900">Confident choices</p>
+                <p class="text-[11px] text-slate-500 mt-1">Clear details, fit guidance, and easy comparison</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- NEWSLETTER BANNER (Exact style from collection.PNG) -->
+          <section class="newsletter-bg text-white relative overflow-hidden">
+            <div class="max-w-[1440px] mx-auto px-6 sm:px-10 py-20 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div class="lg:col-span-6 hidden lg:flex items-center justify-center">
+                <div class="w-96 opacity-90 glasses-shadow">
+                  ${renderGlassesSVG('shield', '#0f2440', 'rgba(135, 195, 240, 0.45)')}
+                </div>
+              </div>
+              <div class="lg:col-span-6 max-w-md space-y-5">
+                <h2 class="text-2xl sm:text-4xl font-bold uppercase tracking-tight leading-tight">
+                  A little more clarity, delivered to your inbox.
+                </h2>
+                <form onsubmit="handleNewsletterSubmit(event)" class="space-y-3 pt-2">
+                  <div class="relative border-b border-white/60 pb-2">
+                    <input id="newsletter-email" type="email" required placeholder="Enter your email here" class="w-full bg-transparent text-xs placeholder-white/70 focus:outline-none pr-8" />
+                    <i class="fa-solid fa-arrow-up-right-from-square absolute right-1 top-0.5 text-[10px] opacity-80"></i>
+                  </div>
+                  <label class="flex items-center gap-2 text-[11px] text-white/85 cursor-pointer">
+                    <input id="newsletter-agree" type="checkbox" required class="accent-navy" />
+                    <span>I agree with Privacy Policy & Terms Condition</span>
+                  </label>
+                  <button type="submit" class="w-full py-3 bg-white text-navy text-[11px] font-bold uppercase tracking-[0.15em] hover:bg-slate-100 transition">
+                    Join The List
+                  </button>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- CONTACT US SECTION -->
+          <section id="contact-section" class="max-w-[1440px] mx-auto px-6 sm:px-10 py-16 sm:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+              <div class="lg:col-span-5 space-y-4">
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-navy">Contact Us</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-slate-900">Private Styling & Support</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Need help choosing a frame, understanding lens options, or finding your best fit? Our styling team is here to help.
+                </p>
+                <div class="text-xs text-slate-600 space-y-1.5 pt-2">
+                  <p><strong class="text-navy">Email:</strong> hello@framefit.pk</p>
+                  <p><strong class="text-navy">Styling:</strong> Virtual appointments across Pakistan</p>
+                  <p><strong class="text-navy">Delivery:</strong> Nationwide shipping available</p>
+                </div>
+              </div>
+              <form onsubmit="handleContactSubmit(event)" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <input name="name" type="text" autocomplete="name" maxlength="100" required placeholder="FULL NAME" class="border hairline px-4 py-3 text-xs focus:border-navy focus:outline-none" />
+                <input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="EMAIL ADDRESS" class="border hairline px-4 py-3 text-xs focus:border-navy focus:outline-none" />
+                <textarea name="message" rows="4" maxlength="2000" required placeholder="HOW CAN WE HELP YOU?" class="sm:col-span-2 border hairline px-4 py-3 text-xs focus:border-navy focus:outline-none"></textarea>
+                <button type="submit" class="sm:col-span-2 py-3.5 bg-navy text-white text-xs font-bold uppercase tracking-[0.14em] hover:bg-navy-dark transition">
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // ---------- PRODUCT DETAIL VIEW (Exact layout matching view.PNG) ----------
+    function renderProductDetailView() {
+      const product = state.products.find((p) => p.id === state.selectedProductId) || state.products[0];
+      const activeColor = product.colors[state.selectedColorIndex] || product.colors[0];
+      const isFav = state.favorites.includes(product.id);
+      const slideViews = ['3d', 'front', 'angle', 'side'];
+      const currentAngle = slideViews[state.activeSlide] || 'front';
+      const related = state.products.filter((p) => p.id !== product.id).slice(0, 3);
+
+      return `
+        <div class="animate-fade-in">
+          <!-- Breadcrumb -->
+          <div class="max-w-[1440px] mx-auto px-6 sm:px-10 pt-6 pb-4 text-[11px] text-slate-500 flex items-center gap-2">
+            <button onclick="navigateTo('home')" class="hover:text-navy transition">Home</button>
+            <span>|</span>
+            <button onclick="scrollToSection('collection-section')" class="hover:text-navy transition">Shop</button>
+            <span>|</span>
+            <span class="text-slate-900 font-medium">${product.code}</span>
+          </div>
+
+          <!-- Two-Column Product Detail -->
+          <section class="max-w-[1440px] mx-auto px-6 sm:px-10 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <!-- Left: Studio Showcase -->
+            <div class="lg:col-span-6 relative studio-bg aspect-square flex flex-col items-center justify-center p-10 sm:p-16 overflow-hidden">
+              <!-- Floating AI Camera button -->
+              <button onclick="openTryOnModal('${product.id}', true)" class="absolute top-4 right-4 z-10 px-3.5 py-2 bg-white/95 hover:bg-navy hover:text-white text-navy text-[10px] font-bold uppercase tracking-widest transition shadow-sm flex items-center gap-1.5">
+                <i class="fa-solid fa-camera"></i> Try With AI Camera
+              </button>
+
+              <!-- Rendered Eyewear -->
+              <div class="relative w-full max-w-md h-64 sm:h-80 glasses-shadow transition-all duration-300">
+                ${state.activeSlide === 0
+                  ? `<div class="absolute inset-0 flex items-center justify-center">
+                       <model-viewer src="${product.modelUrl || '/uploads/models/glasses-wayfarer.glb'}" data-color="${(product.colors[state.selectedColorIndex] || product.colors[0]).hex}" environment-image="neutral" exposure="1.1" alt="${product.name} interactive 3D frame preview" camera-controls auto-rotate rotation-per-second="14deg" shadow-intensity="0.7" exposure="1.05" interaction-prompt="when-focused" class="relative z-10"></model-viewer>
+                     </div>`
+                  : `<div class="w-full h-full flex items-center justify-center">${renderGlassesSVG(product.style, activeColor.hex, activeColor.lens, currentAngle)}</div>`
+                }
+              </div>
+
+              <!-- Product preview controls -->
+              <div class="absolute bottom-6 left-8 right-8 grid grid-cols-4 gap-2">
+                ${['3D View', 'Front', 'Angle', 'Side'].map((label, idx) => `
+                  <button onclick="setProductSlide(${idx})" class="group text-left" aria-label="Show ${label} view">
+                    <div class="h-[2.5px] w-full ${state.activeSlide === idx ? 'bg-white' : 'bg-white/35 group-hover:bg-white/70'} transition"></div>
+                    <span class="block text-[8px] uppercase tracking-wider text-white/85 mt-1">${label}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Right: Product Specifications & Controls -->
+            <div class="lg:col-span-6 pt-2">
+              <p class="text-[11px] font-medium text-slate-500 mb-1">${product.series}</p>
+              <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-navy uppercase leading-none">
+                ${product.name}
+              </h1>
+              <p class="text-2xl font-bold text-slate-900 mt-3">${formatPrice(product.price)}</p>
+              <p class="text-xs sm:text-[13px] text-slate-600 mt-4 leading-relaxed max-w-md">
+                ${product.description}
+              </p>
+
+              <hr class="my-7 hairline" />
+
+              <!-- Size Selector -->
+              <div class="mb-6">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">Size</span>
+                  <button onclick="openSizeGuideModal()" class="text-[10px] font-semibold uppercase tracking-[0.1em] text-navy underline underline-offset-2 hover:text-navy-dark">Size Fit Guide</button>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${product.sizes.map((size) => `
+                    <button onclick="setProductSize('${size}')" class="w-10 h-9 border text-xs font-semibold transition ${state.selectedSize === size ? 'border-navy bg-navy/5 text-navy' : 'hairline text-slate-600 hover:border-navy'}">
+                      ${size}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Frame Color Selector -->
+              <div class="mb-8">
+                <span class="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500 mb-2.5">Frame Color</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  ${product.colors.map((col, idx) => `
+                    <button onclick="setProductColor(${idx})" class="px-4 py-2 border text-[11px] font-semibold uppercase tracking-wider transition ${state.selectedColorIndex === idx ? 'border-navy bg-navy/5 text-navy' : 'hairline text-slate-600 hover:border-navy'}">
+                      ${col.name}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Primary Action Buttons (Exact side-by-side layout matching view.PNG) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                <button onclick="buyNow('${product.id}')" class="py-3.5 bg-navy text-white text-[11px] font-bold uppercase tracking-[0.14em] hover:bg-navy-dark transition">
+                  Buy Now
+                </button>
+                <button onclick="addToCart('${product.id}', '${state.selectedSize}', '${activeColor.name}')" class="py-3.5 border hairline text-navy text-[11px] font-bold uppercase tracking-[0.14em] hover:border-navy transition">
+                  Add to Cart
+                </button>
+              </div>
+
+              <!-- Secondary AI & Favorites Buttons -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                <button onclick="toggleFavorite('${product.id}')" class="py-2.5 border hairline text-[11px] font-semibold uppercase tracking-wider transition flex items-center justify-center gap-2 ${isFav ? 'text-navy border-navy bg-slate-50' : 'text-slate-600 hover:border-navy'}">
+                  <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                  <span>${isFav ? 'Saved to Favorites' : 'Save to Favorites'}</span>
+                </button>
+                <button onclick="openTryOnModal('${product.id}', true)" class="py-2.5 border hairline text-[11px] font-semibold uppercase tracking-wider text-navy hover:bg-navy hover:text-white transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  <span>Try On With AI</span>
+                </button>
+              </div>
+
+              <!-- Expandable Accordions matching view.PNG -->
+              <div class="border-t hairline divide-y divide-[#d8dee6]">
+                ${renderAccordion('Frame Material', product.material, 'acc-1')}
+                ${renderAccordion('Lens Info', product.lensInfo, 'acc-2')}
+                ${renderAccordion('Measurements', product.measurements, 'acc-3')}
+                ${renderAccordion('Fit Guide', product.fitGuide, 'acc-4')}
+              </div>
+            </div>
+          </section>
+
+          <!-- MORE IN THIS COLLECTION (3-Card Row) -->
+          <section class="max-w-[1440px] mx-auto px-6 sm:px-10 py-14 border-t hairline">
+            <div class="flex items-end justify-between mb-8">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.15em] text-slate-400 mb-1">(You May Also Like)</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-navy">More In This Collection</h2>
+              </div>
+              <button onclick="navigateTo('home')" class="px-4 py-2 border hairline text-[10px] font-bold uppercase tracking-widest hover:border-navy hover:text-navy transition">
+                See Collection
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${related.map(renderProductCard).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderAccordion(title, content, id) {
+      return `
+        <div>
+          <button onclick="toggleAccordion('${id}')" class="w-full py-4 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-700 hover:text-navy transition">
+            <span>${title}</span>
+            <i id="${id}-icon" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+          </button>
+          <div id="${id}" class="hidden pb-4 text-xs text-slate-600 leading-relaxed">
+            ${content}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleAccordion(id) {
+      const panel = document.getElementById(id);
+      const icon = document.getElementById(id + '-icon');
+      panel.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    function setProductSlide(idx) {
+      state.activeSlide = idx;
+      renderApp();
+    }
+    function setProductSize(size) {
+      state.selectedSize = size;
+      renderApp();
+    }
+    function setProductColor(idx) {
+      state.selectedColorIndex = idx;
+      renderApp();
+    }
+
+    // ---------- FAVORITES / SAVED LOGIC ----------
+    function toggleFavorite(productId) {
+      const idx = state.favorites.indexOf(productId);
+      if (idx > -1) {
+        state.favorites.splice(idx, 1);
+        showToast('Removed from Favorites');
+      } else {
+        state.favorites.push(productId);
+        showToast('Saved to Favorites');
+      }
+      saveState();
+      updateHeaderBadges();
+      if (document.getElementById('favorites-drawer').classList.contains('translate-x-0')) {
+        renderFavoritesDrawer();
+      }
+      renderApp();
+    }
+
+    // ---------- CART & CHECKOUT LOGIC ----------
+    function addToCart(productId, size = 'M', color = 'SILVER') {
+      const product = state.products.find((p) => p.id === productId);
+      if (!product) return;
+      const existing = state.cart.find((item) => item.id === productId && item.size === size && item.color === color);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          style: product.style,
+          size,
+          color,
+          qty: 1,
+        });
+      }
+      saveState();
+      updateHeaderBadges();
+      showToast(`${product.name} added to cart`);
+    }
+
+    function buyNow(productId) {
+      const product = state.products.find((p) => p.id === productId);
+      const activeColor = product.colors[state.selectedColorIndex] || product.colors[0];
+      addToCart(productId, state.selectedSize, activeColor.name);
+      openDrawer('cart');
+    }
+
+    function updateCartQty(index, delta) {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) state.cart.splice(index, 1);
+      saveState();
+      updateHeaderBadges();
+      renderCartDrawer();
+    }
+
+    function removeFromCart(index) {
+      state.cart.splice(index, 1);
+      saveState();
+      updateHeaderBadges();
+      renderCartDrawer();
+    }
+
+    // ---------- DRAWERS ----------
+    function openDrawer(type) {
+      document.getElementById('drawer-backdrop').classList.remove('hidden');
+      if (type === 'favorites') {
+        renderFavoritesDrawer();
+        document.getElementById('favorites-drawer').classList.remove('translate-x-full');
+      } else if (type === 'cart') {
+        renderCartDrawer();
+        document.getElementById('cart-drawer').classList.remove('translate-x-full');
+      }
+    }
+
+    function closeAllDrawers() {
+      document.getElementById('drawer-backdrop').classList.add('hidden');
+      document.getElementById('favorites-drawer').classList.add('translate-x-full');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+    }
+
+    function renderFavoritesDrawer() {
+      const body = document.getElementById('favorites-drawer-body');
+      const favProducts = state.products.filter((p) => state.favorites.includes(p.id));
+      if (favProducts.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-16 text-slate-400 space-y-3">
+            <i class="fa-regular fa-heart text-3xl"></i>
+            <p class="text-xs uppercase tracking-widest">No saved frames yet</p>
+            <p class="text-[11px]">Click the heart icon on any glasses to save them here.</p>
+          </div>
+        `;
+        return;
+      }
+      body.innerHTML = favProducts.map((p) => `
+        <div class="flex gap-4 border hairline p-3 items-center">
+          <div onclick="closeAllDrawers(); navigateTo('product', '${p.id}')" class="w-20 h-20 studio-bg p-2 flex items-center justify-center shrink-0 cursor-pointer">
+            ${renderGlassesSVG(p.style, p.colors[0].hex, p.colors[0].lens)}
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold uppercase text-navy truncate">${p.name}</p>
+            <p class="text-xs text-slate-600 font-semibold">${formatPrice(p.price)}</p>
+            <div class="flex gap-2 mt-2">
+              <button onclick="addToCart('${p.id}', 'M', '${p.colors[0].name}')" class="text-[10px] font-bold uppercase tracking-wider bg-navy text-white px-2.5 py-1">Add</button>
+              <button onclick="closeAllDrawers(); openTryOnModal('${p.id}', true)" class="text-[10px] font-bold uppercase tracking-wider border border-navy text-navy px-2.5 py-1">AI Try-On</button>
+            </div>
+          </div>
+          <button onclick="toggleFavorite('${p.id}')" class="p-1.5 text-slate-400 hover:text-red-500 transition" title="Remove"><i class="fa-solid fa-trash text-xs"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function renderCartDrawer(checkoutMode = false) {
+      const title = document.getElementById('cart-drawer-title');
+      const body = document.getElementById('cart-drawer-body');
+      const footer = document.getElementById('cart-drawer-footer');
+
+      if (state.cart.length === 0) {
+        title.textContent = 'Shopping Bag';
+        body.innerHTML = `
+          <div class="text-center py-16 text-slate-400 space-y-3">
+            <i class="fa-solid fa-bag-shopping text-3xl"></i>
+            <p class="text-xs uppercase tracking-widest">Your bag is empty</p>
+          </div>
+        `;
+        footer.innerHTML = `<button onclick="closeAllDrawers()" class="w-full py-3 bg-navy text-white text-xs font-semibold uppercase tracking-widest">Continue Shopping</button>`;
+        return;
+      }
+
+      const subtotal = state.cart.reduce((s, item) => s + item.price * item.qty, 0);
+
+      if (checkoutMode) {
+        title.textContent = 'Express Checkout';
+        body.innerHTML = `
+          <form id="checkout-form" onsubmit="completeCheckout(event)" class="space-y-3">
+            <p class="text-xs text-slate-500 mb-2">Enter your shipping details to place this order .</p>
+            <input id="co-name" type="text" required placeholder="FULL NAME" class="w-full border hairline px-3.5 py-2.5 text-xs focus:border-navy focus:outline-none" />
+            <input id="co-email" type="email" required placeholder="EMAIL ADDRESS" class="w-full border hairline px-3.5 py-2.5 text-xs focus:border-navy focus:outline-none" />
+            <input id="co-city" type="text" required placeholder="CITY & COUNTRY" class="w-full border hairline px-3.5 py-2.5 text-xs focus:border-navy focus:outline-none" />
+            <input id="co-address" type="text" required placeholder="STREET ADDRESS" class="w-full border hairline px-3.5 py-2.5 text-xs focus:border-navy focus:outline-none" />
+            <div class="border hairline p-3 bg-slate-50 text-xs flex justify-between font-bold text-navy mt-4">
+              <span>Order Total</span>
+              <span>${formatPrice(subtotal)}</span>
+            </div>
+            <button type="submit" class="w-full py-3.5 bg-navy text-white text-xs font-bold uppercase tracking-[0.14em] hover:bg-navy-dark transition">
+              Place Order Now
+            </button>
+          </form>
+        `;
+        footer.innerHTML = `<button onclick="renderCartDrawer(false)" class="w-full py-2.5 border hairline text-xs font-semibold uppercase tracking-wider text-slate-600">← Back to Bag</button>`;
+        return;
+      }
+
+      title.textContent = `Shopping Bag (${state.cart.reduce((s, i) => s + i.qty, 0)})`;
+      body.innerHTML = `<div class="space-y-4">` + state.cart.map((item, idx) => `
+        <div class="flex gap-3 border hairline p-3 items-center">
+          <div class="w-16 h-16 studio-bg p-2 flex items-center justify-center shrink-0">
+            ${renderGlassesSVG(item.style, '#1a1f28')}
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold uppercase text-navy truncate">${item.name}</p>
+            <p class="text-[10px] text-slate-500 uppercase">Size: ${item.size} • ${item.color}</p>
+            <div class="flex items-center justify-between mt-2">
+              <div class="flex items-center border hairline text-xs">
+                <button onclick="updateCartQty(${idx}, -1)" class="px-2 py-0.5 hover:bg-slate-100">-</button>
+                <span class="px-2 font-semibold">${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)" class="px-2 py-0.5 hover:bg-slate-100">+</button>
+              </div>
+              <span class="text-xs font-bold text-slate-900">${formatPrice(item.price * item.qty)}</span>
+            </div>
+          </div>
+          <button onclick="removeFromCart(${idx})" class="text-slate-400 hover:text-red-500 p-1"><i class="fa-solid fa-xmark text-sm"></i></button>
+        </div>
+      `).join('') + `</div>`;
+
+      footer.innerHTML = `
+        <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-navy">
+          <span>Subtotal</span>
+          <span>${formatPrice(subtotal)}</span>
+        </div>
+        <button onclick="renderCartDrawer(true)" class="w-full py-3.5 bg-navy text-white text-xs font-bold uppercase tracking-[0.14em] hover:bg-navy-dark transition">
+          Proceed to Checkout
+        </button>
+      `;
+    }
+
+    function completeCheckout(e) {
+      e.preventDefault();
+      const customer = document.getElementById('co-name').value.trim();
+      const email = document.getElementById('co-email').value.trim();
+      const city = document.getElementById('co-city').value.trim();
+      const total = state.cart.reduce((s, item) => s + item.price * item.qty, 0);
+
+      const order = {
+        id: 'FF-ORD-' + Math.floor(1000 + Math.random() * 9000),
+        customer,
+        email,
+        city,
+        total,
+        items: state.cart.map((i) => ({ name: i.name, size: i.size, color: i.color, qty: i.qty, price: i.price })),
+        date: new Date().toISOString().split('T')[0],
+        status: 'Confirmed',
+      };
+
+      state.orders.unshift(order);
+      state.cart = [];
+      saveState();
+      updateHeaderBadges();
+      closeAllDrawers();
+      showToast(`Order ${order.id} confirmed! Thank you, ${customer}.`);
+    }
+
+    // ---------- AI VIRTUAL TRY-ON MODAL LOGIC ----------
+    let tryOnState = {
+      productId: 'ff-01',
+      colorIdx: 0,
+      size: 'M',
+      scale: 1,
+      stream: null,
+      posX: 50,
+      posY: 44,
+    };
+
+    function openTryOnModal(productId, onlySelected = false) {
+      tryOnState.onlySelected = onlySelected;
+      tryOnState.productId = productId || state.products[0]?.id;
+      tryOnState.colorIdx = 0;
+      document.getElementById('ai-tryon-modal').classList.remove('hidden');
+      renderTryOnUI();
+    }
+
+    function closeTryOnModal() {
+      stopWebcam();
+      document.getElementById('ai-tryon-modal').classList.add('hidden');
+    }
+
+    function renderTryOnUI() {
+      const product = state.products.find((p) => p.id === tryOnState.productId) || state.products[0];
+      const color = product.colors[tryOnState.colorIdx] || product.colors[0];
+
+      document.getElementById('tryon-glasses-svg').innerHTML = renderGlassesSVG(product.style, color.hex, color.lens, 'front');
+      document.getElementById('tryon-frame-name').textContent = product.name;
+      document.getElementById('tryon-frame-price').textContent = formatPrice(product.price);
+
+      // Product switcher thumbnails
+      document.getElementById('tryon-product-list').innerHTML = state.products.filter((p) => !tryOnState.onlySelected || p.id === product.id).map((p) => `
+        <button onclick="selectTryOnProduct('${p.id}')" class="p-2 border text-left transition ${p.id === product.id ? 'border-navy bg-slate-50' : 'hairline hover:border-navy'}">
+          <div class="h-10 flex items-center justify-center studio-bg-soft p-1 mb-1">
+            ${renderGlassesSVG(p.style, p.colors[0].hex, p.colors[0].lens)}
+          </div>
+          <p class="text-[9px] font-bold uppercase truncate text-slate-800">${p.code}</p>
+        </button>
+      `).join('');
+
+      // Color dots
+      document.getElementById('tryon-color-buttons').innerHTML = product.colors.map((c, idx) => `
+        <button onclick="tryOnState.colorIdx = ${idx}; renderTryOnUI();" class="w-5 h-5 rounded-full border-2 ${idx === tryOnState.colorIdx ? 'border-navy scale-110' : 'border-white shadow'}" style="background:${c.hex}" title="${c.name}"></button>
+      `).join('');
+
+      // Favorite icon state
+      const isFav = state.favorites.includes(product.id);
+      document.getElementById('tryon-fav-icon').className = isFav ? 'fa-solid fa-heart text-navy' : 'fa-regular fa-heart';
+    }
+
+    function selectTryOnProduct(id) {
+      tryOnState.productId = id;
+      tryOnState.colorIdx = 0;
+      renderTryOnUI();
+    }
+
+    function updateTryOnScale(val) {
+      tryOnState.scale = parseFloat(val);
+      document.getElementById('tryon-scale-val').textContent = Math.round(tryOnState.scale * 100) + '%';
+      applyOverlayTransform();
+    }
+
+    function setTryOnSize(size) {
+      tryOnState.size = size;
+      const scaleMap = { S: 0.9, M: 1.0, L: 1.12 };
+      tryOnState.scale = scaleMap[size];
+      document.getElementById('tryon-scale-slider').value = tryOnState.scale;
+      document.getElementById('tryon-scale-val').textContent = Math.round(tryOnState.scale * 100) + '%';
+      ['S', 'M', 'L'].forEach((s) => {
+        const btn = document.getElementById('tryon-size-' + s);
+        if (s === size) {
+          btn.className = 'px-3 py-1 border border-navy bg-navy text-white text-[11px] font-semibold';
+        } else {
+          btn.className = 'px-3 py-1 border hairline text-[11px] font-semibold hover:border-navy';
+        }
+      });
+      applyOverlayTransform();
+    }
+
+    function resetTryOnPosition() {
+      tryOnState.posX = 50;
+      tryOnState.posY = 44;
+      setTryOnSize('M');
+    }
+
+    function applyOverlayTransform() {
+      const overlay = document.getElementById('tryon-glasses-overlay');
+      overlay.style.left = tryOnState.posX + '%';
+      overlay.style.top = tryOnState.posY + '%';
+      overlay.style.transform = `translate(-50%, -50%) scale(${tryOnState.scale})`;
+    }
+
+    async function setTryOnSource(mode) {
+      const demoBtn = document.getElementById('btn-mode-demo');
+      const camBtn = document.getElementById('btn-mode-camera');
+      const video = document.getElementById('tryon-video');
+      const demoFace = document.getElementById('tryon-demo-face');
+
+      if (mode === 'demo') {
+        stopWebcam();
+        video.classList.add('hidden');
+        demoFace.classList.remove('hidden');
+        demoBtn.className = 'px-3 py-1.5 bg-navy text-white';
+        camBtn.className = 'px-3 py-1.5 text-slate-700 hover:text-navy';
+      } else {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+          tryOnState.stream = stream;
+          video.srcObject = stream;
+          video.classList.remove('hidden');
+          demoFace.classList.add('hidden');
+          camBtn.className = 'px-3 py-1.5 bg-navy text-white';
+          demoBtn.className = 'px-3 py-1.5 text-slate-700 hover:text-navy';
+          showToast('Live camera active. Drag glasses to align!');
+        } catch (err) {
+          showToast('Camera unavailable — using Interactive Demo Model');
+        }
+      }
+    }
+
+    function stopWebcam() {
+      if (tryOnState.stream) {
+        tryOnState.stream.getTracks().forEach((t) => t.stop());
+        tryOnState.stream = null;
+      }
+    }
+
+    function runAiFaceScan() {
+      const overlay = document.getElementById('ai-scan-overlay');
+      const btnText = document.getElementById('scan-btn-text');
+      overlay.classList.remove('hidden');
+      btnText.textContent = 'Scanning...';
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        btnText.textContent = 'Rescan Face';
+        const shapes = ['Oval', 'Square', 'Heart', 'Round'];
+        const shape = shapes[Math.floor(Math.random() * shapes.length)];
+        const pd = 60 + Math.floor(Math.random() * 6);
+        const match = 92 + Math.floor(Math.random() * 7);
+        const size = pd < 62 ? 'Small' : pd > 64 ? 'Large' : 'Medium';
+
+        document.getElementById('ai-face-shape').textContent = shape;
+        document.getElementById('ai-pd').textContent = `${pd} mm`;
+        document.getElementById('ai-best-size').textContent = size;
+        document.getElementById('ai-match-badge').textContent = `${match}% Demo Match`;
+        showToast(`Demo fit preview complete: ${shape} face profile`);
+      }, 2200);
+    }
+
+    function toggleFavoriteFromTryOn() {
+      toggleFavorite(tryOnState.productId);
+      renderTryOnUI();
+    }
+
+    function addFromTryOnToCart() {
+      const product = state.products.find((p) => p.id === tryOnState.productId);
+      const col = product.colors[tryOnState.colorIdx] || product.colors[0];
+      addToCart(product.id, tryOnState.size, col.name);
+      closeTryOnModal();
+      openDrawer('cart');
+    }
+
+    // Drag glasses overlay with mouse or touch
+    (function setupDrag() {
+      let dragging = false;
+      const overlay = document.getElementById('tryon-glasses-overlay');
+      const start = (e) => {
+        dragging = true;
+      };
+      const move = (e) => {
+        if (!dragging) return;
+        const parent = overlay.parentElement.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        tryOnState.posX = Math.max(15, Math.min(85, ((clientX - parent.left) / parent.width) * 100));
+        tryOnState.posY = Math.max(15, Math.min(85, ((clientY - parent.top) / parent.height) * 100));
+        applyOverlayTransform();
+      };
+      const end = () => {
+        dragging = false;
+      };
+      overlay.addEventListener('mousedown', start);
+      overlay.addEventListener('touchstart', start, { passive: true });
+      window.addEventListener('mousemove', move);
+      window.addEventListener('touchmove', move, { passive: true });
+      window.addEventListener('mouseup', end);
+      window.addEventListener('touchend', end);
+    })();
+
+    // ---------- SIGN-IN ----------
+    function renderLoginView() {
+      const isSignUp = state.loginMode === 'signup';
+      return `
+        <section class="min-h-[calc(100vh-64px)] bg-[#eaf4fb] px-5 py-10 sm:px-10 flex items-center justify-center">
+          <div class="w-full max-w-5xl min-h-[560px] grid grid-cols-1 md:grid-cols-2 bg-white border border-white shadow-[0_28px_90px_rgba(24,54,92,.14)] animate-fade-in">
+            <div class="relative overflow-hidden bg-[#102b49] text-white p-8 sm:p-12 flex flex-col justify-between min-h-[280px]">
+              <div class="absolute -right-28 -top-24 w-80 h-80 rounded-full border border-white/10"></div>
+              <div class="absolute -right-16 -top-12 w-64 h-64 rounded-full border border-white/10"></div>
+              <div class="relative z-10">
+                <button onclick="navigateTo('home')" class="text-2xl font-extrabold tracking-tight">FrameFit<span class="text-sky-300">.</span></button>
+                <p class="text-[9px] uppercase tracking-[0.24em] text-white/55 mt-2">Pakistan · Find your point of view</p>
+              </div>
+              <div class="relative z-10 py-8">
+                <div class="w-full max-w-sm mx-auto h-40 sm:h-52">
+                  <model-viewer src="/uploads/models/glasses-aviator.glb" environment-image="neutral" alt="FrameFit eyewear 3D preview" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="0.9" exposure="1.1" interaction-prompt="none" class="relative z-10"></model-viewer>
+                </div>
+                <p class="text-center text-[9px] uppercase tracking-[0.2em] text-white/60 mt-4"><i class="fa-solid fa-cube mr-2"></i> Explore your next frame in 3D</p>
+              </div>
+              <p class="relative z-10 max-w-sm text-2xl sm:text-3xl font-light leading-snug tracking-tight">A sharper fit.<br /><span class="text-sky-300">A more personal view.</span></p>
+            </div>
+            <div class="p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
+              <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#5c7891] mb-3">Your FrameFit account</p>
+              <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#102b49]">${isSignUp ? 'Create your account' : 'Welcome back'}</h1>
+              <p class="text-sm text-slate-500 mt-3 mb-8">${isSignUp ? 'Save your favourite frames and keep your fit close.' : 'Sign in to revisit your saved frames and personal edit.'}</p>
+              ${state.user ? `
+                <div class="border hairline p-5 bg-slate-50">
+                  <p class="text-[10px] uppercase tracking-[0.15em] text-slate-500">Signed in as</p>
+                  <p class="text-sm font-semibold text-navy mt-1">${state.user.email}</p>
+                  <button onclick="signOut()" class="mt-5 px-5 py-2.5 border border-navy text-navy text-[10px] font-bold uppercase tracking-[0.14em] hover:bg-navy hover:text-white transition">Sign out</button>
+                </div>
+              ` : `
+                <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                  <label class="block text-[9px] font-bold uppercase tracking-[0.15em] text-slate-600">
+                    Email address
+                    <input id="login-email" type="email" autocomplete="email" required placeholder="you@example.com" class="mt-2 w-full border hairline px-4 py-3.5 text-sm font-normal normal-case tracking-normal focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10" />
+                  </label>
+                  <label class="block text-[9px] font-bold uppercase tracking-[0.15em] text-slate-600">
+                    Password
+                    <input id="login-password" type="password" autocomplete="${isSignUp ? 'new-password' : 'current-password'}" minlength="8" required placeholder="At least 6 characters" class="mt-2 w-full border hairline px-4 py-3.5 text-sm font-normal normal-case tracking-normal focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10" />
+                  </label>
+                  <button type="submit" class="w-full py-3.5 bg-navy text-white text-[10px] font-bold uppercase tracking-[0.16em] hover:bg-navy-dark transition">${isSignUp ? 'Create account' : 'Sign in'}</button>
+                </form>
+                <p class="text-center text-xs text-slate-500 mt-6">
+                  ${isSignUp ? 'Already have an account?' : 'New to FrameFit?'}
+                  <button onclick="toggleLoginMode()" class="font-semibold text-navy underline underline-offset-4 ml-1">${isSignUp ? 'Sign in' : 'Create an account'}</button>
+                </p>
+              `}
+              <p class="text-[10px] text-slate-400 leading-relaxed mt-8 border-t hairline pt-5"><i class="fa-solid fa-lock mr-1.5 text-navy"></i>Your password is stored securely in encrypted (hashed) form.</p>
+              <button onclick="navigateTo('home')" class="text-[9px] uppercase tracking-[0.15em] text-slate-500 hover:text-navy mt-6"><i class="fa-solid fa-arrow-left mr-2"></i>Continue browsing</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function toggleLoginMode() {
+      state.loginMode = state.loginMode === 'signup' ? 'signin' : 'signup';
+      renderApp();
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      state.user = { email };
+      saveState();
+      navigateTo('home');
+      showToast(`Welcome to FrameFit, ${email.split('@')[0]}.`);
+    }
+
+    function signOut() {
+      state.user = null;
+      saveState();
+      navigateTo('home');
+      showToast('You have signed out.');
+    }
+
+    // ---------- NEWSLETTER, CONTACT & MODALS ----------
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value.trim();
+      if (!state.subscribers.includes(email)) {
+        state.subscribers.unshift(email);
+        saveState();
+      }
+      e.target.reset();
+      showToast('You are on the FrameFit list. Thank you!');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Message sent! Our styling team will reply shortly.');
+    }
+
+    function openSizeGuideModal() {
+      document.getElementById('size-guide-modal').classList.remove('hidden');
+    }
+    function closeSizeGuideModal() {
+      document.getElementById('size-guide-modal').classList.add('hidden');
+    }
+
+    // ---------- TOAST NOTIFICATIONS ----------
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-navy text-white px-4 py-3 text-[11px] font-semibold uppercase tracking-wider shadow-xl border border-white/15 animate-fade-in pointer-events-auto';
+      toast.innerHTML = `<i class="fa-solid fa-check mr-2 text-cyan-300"></i>${msg}`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // ---------- INITIALIZE ----------
+    renderApp();
+  </script>
+  <script src="api.js"></script>
+  <script>
+runAiFaceScan = async () => {
+  if (!tryOnState.stream) return alert('Pehle Live Camera on karein.');
+  try {
+    const base = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22';
+    const v = await import(base + '/vision_bundle.mjs');
+    const marker = await v.FaceLandmarker.createFromOptions(await v.FilesetResolver.forVisionTasks(base + '/wasm'),
+      { baseOptions: { modelAssetPath: '/public/mediapipe/face_landmarker.task' }, runningMode: 'VIDEO' });
+    const video = document.getElementById('tryon-video');
+    let ratio = 0, jaw = 0, n = 0;
+    for (let i = 0; i < 30; i++) {
+      await new Promise((r) => setTimeout(r, 70));
+      const f = marker.detectForVideo(video, performance.now()).faceLandmarks[0];
+      if (!f) continue;
+      const d = (a, b) => Math.hypot((f[a].x - f[b].x) * video.videoWidth, (f[a].y - f[b].y) * video.videoHeight);
+      ratio += d(10, 152) / d(234, 454); jaw += d(172, 397) / d(234, 454); n++;
+    }
+    marker.close();
+    if (n < 10) return alert('Chehra saaf nazar nahi aaya. Roshni mein seedha dekhein.');
+    ratio /= n; jaw /= n;
+    const shape = ratio > 1.4 ? 'Oval' : jaw > 0.82 ? 'Square' : jaw < 0.74 ? 'Heart' : 'Round';
+    alert('Face shape (andaza): ' + shape);
+  } catch { alert('Scan nahi chala. Internet check karein.'); }
+};
+</script>
+</body>
+</html>

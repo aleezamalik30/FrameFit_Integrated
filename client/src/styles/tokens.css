@@ -1,0 +1,23 @@
+:root {
+  --bg-page: #ffffff;
+  --bg-surface: #f7f8fa;
+  --bg-navy: #0e2748;
+  --bg-navy-deep: #091a30;
+
+  --ink-primary: #0e2748;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --ink-inverse: #ffffff;
+
+  --border-hairline: #d8dee6;
+  --border-navy: #0e2748;
+
+  --font-display: "Space Grotesk", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --radius-none: 0px;
+  --radius-sm: 2px;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dot-color: rgba(255, 255, 255, 0.6);
+}

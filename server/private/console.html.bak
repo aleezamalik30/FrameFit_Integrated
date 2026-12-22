@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sign in</title>
+<style>body{font:14px system-ui;max-width:900px;margin:30px auto;padding:0 16px}input,select,button{padding:8px;margin:3px}table{border-collapse:collapse;width:100%}td{border:1px solid #ccc;padding:6px}</style>
+<form id="login"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button>Sign in</button></form>
+<main id="app" hidden>
+<h2>Add or update a product</h2>
+<form id="product"><input name="id" type="hidden"><input name="code" placeholder="Code (FF-07)" required><input name="name" placeholder="Name" required><input name="price" type="number" min="0" placeholder="Price" required><input name="stock" type="number" min="0" step="1" placeholder="Stock (0 = out of stock)"><input name="series" placeholder="Series"><input name="description" placeholder="Description"><select name="style"><option>rimless<option>bold<option>wire<option>geometric<option>shield</select><button>Save</button></form>
+<div id="lists"></div></main>
+<script>
+const base='/api'+location.pathname.replace(/\/$/,'');let token=sessionStorage.getItem('adminToken')||'',data;
+const $=s=>document.querySelector(s);
+async function call(path,method='GET',body){
+  const r=await fetch(base+path,{method,headers:{'Content-Type':'application/json',...(token&&{Authorization:'Bearer '+token})},body:body&&JSON.stringify(body)})
+    .catch(e=>{alert('Server not running. Run npm start in the server folder.');throw e});
+  const j=await r.json();
+  if(token&&(r.status===401||r.status===403)){sessionStorage.removeItem('adminToken');location.reload()}
+  if(!r.ok){alert(j.message);throw new Error(j.message)}return j.data;
+}
+function table(title,rows){
+  const h=document.createElement('h2'),t=document.createElement('table');h.textContent=title;
+  for(const [cells,actions=[]] of rows){const tr=t.insertRow();for(const c of cells)tr.insertCell().textContent=c;
+    for(const [label,fn] of actions){const b=document.createElement('button');b.textContent=label;b.onclick=fn;tr.insertCell().append(b)}}
+  $('#lists').append(h,t);
+}
+async function load(){
+  data=await call('/data');$('#lists').replaceChildren();
+  table('Products',data.frames.map(f=>[[f.code||'',f.name,f.price,f.stock>0?'Stock: '+f.stock:'Out of stock',f.isActive?'Live':'Hidden'],[
+    ['Edit',()=>{const e=$('#product').elements;e.id.value=f._id;for(const k of ['code','name','price','stock','series','description','style'])e[k].value=f[k]??''}],
+    [f.isActive?'Hide':'Show',async()=>{await call('/frames/'+f._id,'PATCH',{isActive:!f.isActive});load()}]]]));
+  table('Orders',data.orders.map(o=>[[o.number,o.customer,o.email,o.city,o.address,o.items.map(i=>i.qty+'x '+i.name).join(', '),o.total]]));
+  table('Users',data.users.map(u=>[[u.name,u.email,u.isDisabled?'Disabled':'Active'],[[u.isDisabled?'Enable':'Disable',async()=>{await call('/users/'+u._id+'/status','PATCH',{isDisabled:!u.isDisabled});load()}]]]));
+  table('Subscribers',data.subscribers.map(s=>[[s.email]]));
+  table('Messages',data.messages.map(m=>[[m.message]]));
+}
+$('#login').onsubmit=async e=>{e.preventDefault();token=(await call('/login','POST',Object.fromEntries(new FormData(e.target)))).token;sessionStorage.setItem('adminToken',token);showApp()};
+function showApp(){$('#login').hidden=true;$('#app').hidden=false;load()}
+if(token)showApp();
+$('#product').onsubmit=async e=>{e.preventDefault();const {id,...b}=Object.fromEntries(new FormData(e.target));for(const k in b)if(b[k]==='')delete b[k];
+  if(id)await call('/frames/'+id,'PATCH',b);
+  else await call('/frames','POST',{...b,type:b.style,colours:[{name:'BLACK',hex:'#1A1F28'}],lensTints:[{name:'Clear',hex:'#D1E8FA'}],materials:['glossy'],modelUrl:undefined});
+  e.target.reset();e.target.elements.id.value='';await load();alert('Saved: '+b.name)};
+</script>

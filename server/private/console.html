@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sign in</title>
+<style>
+body{font:13px Inter,system-ui,sans-serif;margin:0;color:#0f172a}nav{display:flex;align-items:center;gap:28px;padding:16px 30px;border-bottom:1px solid #e2e8f0}nav b{font-size:22px;margin-right:auto}nav b small{font-size:9px;color:#64748b;letter-spacing:.2em}nav a{color:#475569;text-decoration:none;font-weight:600}
+.btn,button{background:#18365c;color:#fff!important;border:1px solid #18365c;padding:9px 14px;font-weight:700;font-size:11px;text-transform:uppercase;cursor:pointer;text-decoration:none}
+#login,#app{max-width:1100px;margin:30px auto;padding:0 20px}input,select{padding:11px;border:1px solid #cbd5e1;font:inherit;min-width:0}.head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:20px}.head small{color:#64748b;letter-spacing:.2em;font-weight:700}h1{margin:6px 0 0;font-size:28px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-top:28px}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:24px}#stats div{border:1px solid #e2e8f0;padding:18px;font-size:26px;font-weight:800;color:#18365c}#stats small{display:block;font-size:10px;color:#94a3b8;text-transform:uppercase}
+#product{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;background:#f8fafc;border:1px solid #e2e8f0;padding:18px}#product h2,#product label{margin:0;font-size:11px}#product h2{grid-column:1/-1;font-size:13px}
+#lists{overflow-x:auto}table{border-collapse:collapse;width:100%}th{background:#18365c;color:#fff;text-align:left;padding:12px;font-size:10px;text-transform:uppercase}td{border-bottom:1px solid #e2e8f0;padding:11px}td img{width:44px;height:30px;object-fit:cover;vertical-align:middle;margin-right:8px;background:#dbeafe}td button{background:#fff;color:#0f172a!important;border-color:#e2e8f0}button.del{color:#dc2626!important;border-color:#fecaca}[hidden]{display:none!important}
+</style>
+<nav><b>FrameFit <small>PAKISTAN</small></b><a href="/#about-section">About</a><a href="/#collection-section">Products</a><a href="/#benefits-section">Benefits</a><a href="/#contact-section">Contact Us</a><a class="btn" href="/">AI Try-On</a><a class="btn" href="/">Storefront</a></nav>
+<form id="login"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button>Sign in</button></form>
+<main id="app" hidden>
+<div class="head"><div><small>ADMIN PORTAL • LIVE SYNC</small><h1>STORE MANAGEMENT DASHBOARD</h1></div><div><a class="btn" href="/">← Return to storefront</a> <button type="button" onclick="sessionStorage.removeItem('adminToken');location.reload()">Logout</button></div></div>
+<div id="stats"></div><form id="product"><h2>Add new eyewear product</h2><input name="id" type="hidden"><input name="code" placeholder="Code (FF-07)" required><input name="name" placeholder="Product name" required><input name="series" placeholder="Series"><input name="price" type="number" min="0" placeholder="Price (PKR)" required><input name="stock" type="number" min="0" placeholder="Stock"><select name="style"><option>rimless<option>bold<option>wire<option>geometric<option>shield</select><input name="description" placeholder="Short description"><input name="measurements" placeholder="Size / measurements (52-18-140)"><input name="materialInfo" placeholder="Material"><input name="lensInfo" placeholder="Lens info"><input name="fitGuide" placeholder="Fit guide"><label>Photos<br><input name="images" type="file" accept="image/*" multiple></label><label>3D model (.glb)<br><input name="model" type="file" accept=".glb"></label><button>Save product</button></form>
+<div id="lists"></div></main>
+<script>
+const base='/api'+location.pathname.replace(/\/$/,'');let token=sessionStorage.getItem('adminToken')||'',data;
+const $=s=>document.querySelector(s);
+async function call(path,method='GET',body){
+  const r=await fetch(base+path,{method,headers:{'Content-Type':'application/json',...(token&&{Authorization:'Bearer '+token})},body:body&&JSON.stringify(body)})
+    .catch(e=>{alert('Server not running. Run npm start in the server folder.');throw e});
+  const j=await r.json();
+  if(token&&(r.status===401||r.status===403)){sessionStorage.removeItem('adminToken');location.reload()}
+  if(!r.ok){alert(j.message);throw new Error(j.message)}return j.data;
+}
+function table(title,rows){
+  const h=document.createElement('h2'),t=document.createElement('table');h.textContent=title;
+  for(const [cells,actions=[]] of rows){const tr=t.insertRow();for(const c of cells)tr.insertCell().textContent=c;
+    for(const [label,fn] of actions){const b=document.createElement('button');b.textContent=label;b.onclick=fn;tr.insertCell().append(b)}}
+  $('#lists').append(h,t);
+}
+function inventory(){
+  const h=document.createElement('h2'),t=document.createElement('table');h.textContent='Inventory management';
+  t.innerHTML='<tr>'+['Frame','Code','Series','Price','Stock','Actions'].map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+  for(const f of data.frames){const tr=t.insertRow(),first=tr.insertCell();
+    if(f.imageUrls?.[0]){const i=new Image();i.src=f.imageUrls[0];first.append(i)}first.append(f.name+(f.isActive?'':' (hidden)'));
+    for(const v of [f.code||'',f.series||'','Rs '+f.price.toLocaleString(),f.stock>0?f.stock:'Out of stock'])tr.insertCell().textContent=v;
+    const cell=tr.insertCell(),add=(label,fn,cls='')=>{const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;cell.append(b,' ')};
+    add('Edit',()=>{const e=$('#product').elements;e.id.value=f._id;for(const k of ['code','name','price','stock','series','description','style','measurements','materialInfo','lensInfo','fitGuide'])e[k].value=f[k]??'';$('#product').scrollIntoView()});
+    add(f.isActive?'Hide':'Show',async()=>{await call('/frames/'+f._id,'PATCH',{isActive:!f.isActive});load()});
+    add('Delete',async()=>{if(confirm('Delete '+f.name+' permanently?')){await call('/frames/'+f._id+'?hard=1','DELETE');load()}},'del');
+  }
+  $('#lists').append(h,t);
+}
+async function load(){
+  data=await call('/data');$('#lists').replaceChildren();
+  inventory();
+  table('Orders',data.orders.map(o=>[[o.number,o.customer,o.email,o.city,o.address,o.items.map(i=>i.qty+'x '+i.name).join(', '),o.total]]));
+  table('Users',data.users.map(u=>[[u.name,u.email,u.isDisabled?'Disabled':'Active'],[[u.isDisabled?'Enable':'Disable',async()=>{await call('/users/'+u._id+'/status','PATCH',{isDisabled:!u.isDisabled});load()}]]]));
+  table('Subscribers',data.subscribers.map(s=>[[s.email]]));
+  table('Messages',data.messages.map(m=>[[m.name,m.email,m.message]]));
+  $('#stats').innerHTML=[['Total products',data.frames.length],['Total orders',data.orders.length],['Revenue','Rs '+data.orders.reduce((t,o)=>t+o.total,0).toLocaleString()],['Saved favorites',data.favourites??0]].map(([k,v])=>'<div><small>'+k+'</small>'+v+'</div>').join('');
+}
+$('#login').onsubmit=async e=>{e.preventDefault();token=(await call('/login','POST',Object.fromEntries(new FormData(e.target)))).token;sessionStorage.setItem('adminToken',token);showApp()};
+function showApp(){$('#login').hidden=true;$('#app').hidden=false;load()}
+if(token)showApp();
+$('#product').onsubmit=async e=>{e.preventDefault();const form=e.target,fd=new FormData(form),id=fd.get('id'),name=fd.get('name');fd.delete('id');
+  for(const [k,v] of [...fd])if(k!=='images'&&k!=='model'&&v==='')fd.delete(k);
+  for(const k of ['images','model'])if(!form.elements[k].files.length)fd.delete(k);
+  if(!id){fd.set('type',fd.get('style'));fd.set('colours','[{"name":"BLACK","hex":"#1A1F28"}]');fd.set('lensTints','[{"name":"Clear","hex":"#D1E8FA"}]');fd.set('materials','["glossy"]')}
+  const r=await fetch(base+'/frames'+(id?'/'+id:''),{method:id?'PATCH':'POST',headers:{Authorization:'Bearer '+token},body:fd}),j=await r.json();
+  if(!r.ok)return alert(j.message);form.reset();form.elements.id.value='';await load();alert('Saved: '+name)};
+</script>

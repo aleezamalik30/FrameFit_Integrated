@@ -1,0 +1,311 @@
+{
+  "info": {
+    "name": "FrameFit API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "frameId",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "lookId",
+      "value": ""
+    },
+    {
+      "key": "shareToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"TestPass123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"TestPass123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Me",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/auth/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/logout",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Frames",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/frames"
+      }
+    },
+    {
+      "name": "Frame",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/frames/{{frameId}}"
+      }
+    },
+    {
+      "name": "Create frame (admin)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/frames",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Round\",\n  \"type\": \"round\",\n  \"price\": 100,\n  \"colours\": [\n    {\n      \"name\": \"Black\",\n      \"hex\": \"#000000\"\n    }\n  ],\n  \"lensTints\": [\n    {\n      \"name\": \"Grey\",\n      \"hex\": \"#777777\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Update frame",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/frames/{{frameId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 120\n}"
+        }
+      }
+    },
+    {
+      "name": "Deactivate frame",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/frames/{{frameId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Users",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/admin/users",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "User status",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/admin/users/{{userId}}/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isDisabled\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Looks",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/looks",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Save look",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/looks",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"frameId\": \"{{frameId}}\",\n  \"frameColour\": \"#000000\",\n  \"lensTint\": \"#777777\",\n  \"name\": \"My look\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Rename look",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/looks/{{lookId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"New name\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete look",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/looks/{{lookId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Shared look",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/looks/shared/{{shareToken}}"
+      }
+    },
+    {
+      "name": "Favourites",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/favourites",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Add favourite",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/favourites/{{frameId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Remove favourite",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/favourites/{{frameId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    }
+  ]
+}

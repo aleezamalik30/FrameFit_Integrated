@@ -1,0 +1,7 @@
+Verification on 2026-12-19:
+All JavaScript source and test files passed node --check (Node 22.16.0).
+npm install failed: registry.npmjs.org DNS EAI_AGAIN; offline cache lacks bcrypt.
+npm test failed before running API assertions: missing supertest.
+Fixed mock fixture ID assignment and login query for passwordHash select:false.
+HTTP API tests, Atlas and frontend integration remain unverified. Run npm install
+and npm test locally. Real database integration requires Aleeza's module and Atlas.
